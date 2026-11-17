@@ -53,8 +53,9 @@
 
   <main>
     <div class="prose">
-      <p class="lead">A Blender extension for torn cloth. You paint where the cloth should tear, and Unravel cuts the holes, thickens their edges and grows frayed threads around them.</p>
+      <p class="lead">A Blender extension for torn cloth. You paint where the cloth should tear, or let it find the holes already in the mesh, and Unravel cuts the holes, thickens their edges and grows frayed threads around them.</p>
       <p>The systems are built in Geometry Nodes, with a Python add-on on top for the panel, the presets and the steps that need real mesh edits. It's free and open source, and published on <a href="https://extensions.blender.org/add-ons/unravel/" target="_blank" rel="noopener">Blender Extensions</a>, so it can be installed from inside Blender. The code is on <a href="https://github.com/paraminder-dhiman/unravel" target="_blank" rel="noopener">GitHub</a>, and the latest version can be downloaded from its <a href="https://github.com/paraminder-dhiman/unravel/releases" target="_blank" rel="noopener">releases page</a>.</p>
+      <p><b>Version 1.1</b> grew out of detailed feedback from an artist using Unravel on sculpted cloth. Threads now flow into the tear, holes already in the mesh can be frayed without painting, and torn edges hold up on triangulated meshes. Each change is covered below.</p>
     </div>
 
     <figure>
@@ -62,14 +63,14 @@
     </figure>
 
     <h2>How it fits together</h2>
-    <figure class="diagram" role="img" aria-label="Diagram. A cloth mesh with UVs and a painted Tears group goes into five Geometry Nodes groups: Tears, Fray threads, Stray threads, drawn Strands and Thread Mesh. The result renders in Blender as it is, can be baked for cloth simulation and rigs, or applied as plain mesh or hair for export to FBX, glTF, Alembic and USD.">
+    <figure class="diagram" role="img" aria-label="Diagram. A cloth mesh with painted tears or holes already in it, and optionally UVs, goes into five Geometry Nodes groups: Tears, Fray threads, Stray threads, drawn Strands and Thread Mesh. The result renders in Blender as it is, can be baked for cloth simulation and rigs, or applied as plain mesh or hair for export to FBX, glTF, Alembic and USD.">
       <svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg">
         <!-- input -->
         <rect class="box" x="20" y="90" width="170" height="110"></rect>
         <text class="t-title" x="34" y="113">Cloth mesh</text>
-        <text x="34" y="142">Painted Tears group</text>
-        <text x="34" y="166">UVs for the weave</text>
-        <text class="t-soft" x="34" y="188">Any material</text>
+        <text x="34" y="142">Painted tears</text>
+        <text x="34" y="166">or holes already in it</text>
+        <text class="t-soft" x="34" y="188">UVs · optional</text>
 
         <!-- node groups -->
         <rect class="box" x="240" y="24" width="250" height="252"></rect>
@@ -108,9 +109,35 @@
     </figure>
     <p class="caption">Everything stays live until you choose to bake or apply, and both can be undone.</p>
 
+    <h2>Threads that flow into the tear</h2>
+    <div class="prose">
+      <p>In 1.0 every thread grew along the weave of the cloth. That's how real cloth unravels, but on a rounded surface the straight threads stood off the cloth, and where the weave ran along a tear they spread over the cloth instead of into the hole.</p>
+      <p>Each thread layer now has a Direction group. Flow turns the threads from the weave into the hole. Aim sends them straight across the edge or toward the middle of the hole. Follow Curvature bends them along the surface the cloth would have had, and Stay in Hole stops them before the far side.</p>
+    </div>
+    <figure>
+      <img src="images/unravel/direction.jpg" width="1600" height="800" alt="The same ragged tear in a burlap ball, twice. With Flow at 0 the threads follow the weave and stick out past the hole over the cloth. With Flow at 1 they point into the hole, hug the ball's curve and stop short of the far side." loading="lazy">
+    </figure>
+    <div class="compare two">
+      <figure><span class="result-label">1.0</span><img src="images/unravel/sculpt-v1-0.jpg" width="800" height="800" alt="The artist's sculpted cloth in 1.0: threads spread out over the cloth all around a large tear." loading="lazy"></figure>
+      <figure><span class="result-label">1.1 · Flow, Follow Curvature, Stay in Hole</span><img src="images/unravel/sculpt-v1-1.jpg" width="800" height="800" alt="The same tear in 1.1: the threads point into the hole and lie closer to the cloth's surface." loading="lazy"></figure>
+    </div>
+    <p class="caption">The artist's own sculpted cloth, shown with their permission.</p>
+
+    <h2>Holes already in the mesh</h2>
+    <div class="feature">
+      <div class="feature-text">
+        <p>Sculpted cloth often arrives with holes already in it. In 1.0 the only way to fray them was to paint around them, and the paint reshaped their outlines.</p>
+        <p>Detect Holes finds the mesh's open edge loops and gives them the same lip and threads as a painted tear, keeping their outlines exactly as modelled. A mesh's hems and openings are open loops too, so Ignore Boundaries leaves out the longest ones, and a single hole can be marked or cleared by hand in Edit Mode.</p>
+      </div>
+      <div class="compare cols">
+        <figure><span class="result-label">Detect Holes off</span><img src="images/unravel/detect-off.jpg" width="800" height="656" alt="A hole modelled into the artist's sculpt, bare, with no lip or threads." loading="lazy"></figure>
+        <figure><span class="result-label">On · nothing painted</span><img src="images/unravel/detect-on.jpg" width="800" height="656" alt="The same hole with Detect Holes on: a torn lip and frayed threads pointing into it, with its outline unchanged." loading="lazy"></figure>
+      </div>
+    </div>
+
     <h2>Presets</h2>
     <div class="prose">
-      <p>Eight presets set the tears and both thread layers to read like a type of cloth, from coarse burlap to fine silk. I tuned them by eye against renders, aiming for something believable rather than dramatic. Presets only change the look, so your painted tears are never touched.</p>
+      <p>Eight presets set the tears and both thread layers to read like a type of cloth, from coarse burlap to fine silk. I tuned them by eye against renders, aiming for something believable rather than dramatic. In 1.1 they also set each layer's direction, and a few give the strays tufts. Presets only change the look, so your painted tears are never touched.</p>
     </div>
     <figure>
       <img src="images/unravel/presets.jpg" width="1600" height="627" alt="Eight renders of the same tear, one per preset: Burlap, Canvas, Denim, Tweed, Linen, Cotton, Silk and Gauze." loading="lazy">
@@ -135,23 +162,25 @@
     <p class="sub-text">Python handles the panel, the presets, and the real mesh edits behind Bake and Apply. Keeping the logic in nodes means an artist can follow or tweak it without reading code.</p>
 
     <h3 class="sub">Painting the tear</h3>
-    <p class="sub-text">A tear is a vertex group you weight-paint, because every artist already knows how, and the paint keeps working if the mesh changes. Each face gets a score from its paint plus noise, and faces above a threshold are cut. New open edges are found by comparing against the cloth's original border, so the outer edge of the cloth is never mistaken for a tear.</p>
-    <figure class="diagram" role="img" aria-label="Diagram of the tear pipeline: the painted weights and noise give each face a score, faces above the threshold are cut, the new open edges are found, their outline is smoothed, and the lip and walls are built from the distance to those edges.">
-      <svg viewBox="0 0 780 90" xmlns="http://www.w3.org/2000/svg">
-        <rect class="chip" x="20" y="28" width="80" height="34"></rect>
-        <text x="60" y="50" text-anchor="middle">Paint</text>
-        <rect class="chip" x="109" y="28" width="150" height="34"></rect>
-        <text x="184" y="50" text-anchor="middle">Score · paint + noise</text>
-        <rect class="chip" x="268" y="28" width="100" height="34"></rect>
-        <text x="318" y="50" text-anchor="middle">Cut faces</text>
-        <rect class="chip" x="378" y="28" width="128" height="34"></rect>
-        <text x="442" y="50" text-anchor="middle">Find hole edges</text>
-        <rect class="chip" x="515" y="28" width="124" height="34"></rect>
-        <text x="577" y="50" text-anchor="middle">Smooth outline</text>
-        <rect class="chip" x="648" y="28" width="112" height="34"></rect>
-        <text x="704" y="50" text-anchor="middle">Lip and walls</text>
-        <path class="wire" d="M100 45 H102 M259 45 H261 M368 45 H371 M506 45 H508 M639 45 H641"></path>
-        <path class="head" d="M109 45 l-7 -3.5 v7 z M268 45 l-7 -3.5 v7 z M378 45 l-7 -3.5 v7 z M515 45 l-7 -3.5 v7 z M648 45 l-7 -3.5 v7 z"></path>
+    <p class="sub-text">A tear is a vertex group you weight-paint, because every artist already knows how, and the paint keeps working if the mesh changes. Each face gets a score from its paint plus noise, and faces above a threshold are cut. New open edges are found by comparing against the cloth's original border, so the outer edge of the cloth is never mistaken for a tear. Holes found by Detect Holes join the new edges from that point, so everything after works the same for both.</p>
+    <figure class="diagram" role="img" aria-label="Diagram of the tear pipeline: the painted weights and noise give each face a score, faces above the threshold are cut, the cut is cleaned up, the new open edges are found, their outline is smoothed, and the lip and walls are built from the distance to those edges.">
+      <svg viewBox="0 0 800 90" xmlns="http://www.w3.org/2000/svg">
+        <rect class="chip" x="14" y="28" width="64" height="34"></rect>
+        <text x="46" y="50" text-anchor="middle">Paint</text>
+        <rect class="chip" x="87" y="28" width="148" height="34"></rect>
+        <text x="161" y="50" text-anchor="middle">Score · paint + noise</text>
+        <rect class="chip" x="244" y="28" width="86" height="34"></rect>
+        <text x="287" y="50" text-anchor="middle">Cut faces</text>
+        <rect class="chip" x="339" y="28" width="82" height="34"></rect>
+        <text x="380" y="50" text-anchor="middle">Clean up</text>
+        <rect class="chip" x="430" y="28" width="122" height="34"></rect>
+        <text x="491" y="50" text-anchor="middle">Find hole edges</text>
+        <rect class="chip" x="561" y="28" width="118" height="34"></rect>
+        <text x="620" y="50" text-anchor="middle">Smooth outline</text>
+        <rect class="chip" x="688" y="28" width="104" height="34"></rect>
+        <text x="740" y="50" text-anchor="middle">Lip and walls</text>
+        <path class="wire" d="M78 45 H80 M235 45 H237 M330 45 H332 M421 45 H423 M552 45 H554 M679 45 H681"></path>
+        <path class="head" d="M87 45 l-7 -3.5 v7 z M244 45 l-7 -3.5 v7 z M339 45 l-7 -3.5 v7 z M430 45 l-7 -3.5 v7 z M561 45 l-7 -3.5 v7 z M688 45 l-7 -3.5 v7 z"></path>
       </svg>
     </figure>
     <p class="caption">The tear pipeline, from paint to a solid torn edge.</p>
@@ -159,27 +188,43 @@
     <div class="feature">
       <div class="feature-text">
         <h3>Lip and walls</h3>
-        <p>The lip comes from the distance to the hole edges. A smooth falloff over Lip Width pushes the surface out along its normal, and walls join it to a back layer, so the torn edge reads as solid cloth rather than a paper-thin cut.</p>
+        <p>The lip comes from the distance to the hole edges. A smooth falloff over Lip Width sets how far a back layer is pushed along the cloth's smoothed normals, and walls join the two, so the torn edge reads as solid cloth rather than a paper-thin cut. Where the cloth curves tightly the push is capped, so the edge can't fold through itself.</p>
       </div>
       <figure>
         <a href="images/unravel/tears-graph.png" target="_blank" rel="noopener"><img src="images/unravel/tears-graph.jpg" width="1600" height="625" alt="A section of the Tears node group in Blender's Geometry Nodes editor." loading="lazy"></a>
-        <figcaption>Part of the Tears group: the switch between live and baked holes, the rest position block that keeps the lip steady on moving cloth, and the falloff that pushes the lip out along the normal. Click for full size.</figcaption>
+        <figcaption>Part of the Tears group: the switch between live and baked holes, the rest position block that keeps the lip steady on moving cloth, and the falloff that sets how far the lip is pushed. Click for full size.</figcaption>
       </figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-text">
+        <h3>Clean cuts on any mesh</h3>
+        <p>The artist's cloth was a decimated sculpt, all triangles. Cutting whole triangles left spikes hanging into the holes and bits attached by a single corner, and with a thick lip the scattered normals of a decimated mesh made the edge fold through itself.</p>
+        <p>Now, after the cut, faces hanging by one edge and corners where two groups of faces only touch at a point are trimmed away, and loose pieces under 2% of the piece they came from are removed. With the capped lip on top, their mesh went from 18 spike faces to 2, and both of those were already in the sculpt.</p>
+      </div>
+      <div class="compare cols">
+        <figure><span class="result-label">1.0</span><img src="images/unravel/lip-before.jpg" width="560" height="560" alt="A thick torn edge on the artist's triangulated sculpt in 1.0, with long spikes sticking out of the lip." loading="lazy"></figure>
+        <figure><span class="result-label">1.1</span><img src="images/unravel/lip-after.jpg" width="560" height="560" alt="The same edge in 1.1: a smooth lip with no spikes." loading="lazy"></figure>
+      </div>
     </div>
 
     <h3 class="sub">Threads</h3>
     <div class="notes three">
       <div>
-        <h3>Threads follow the weave</h3>
-        <p>Roots are spaced along the hole outlines. Each thread then takes its direction from the UVs, along the warp or the weft, whichever runs across the tear, which is how real cloth unravels. That's why Unravel asks for UVs.</p>
+        <h3>Which way threads point</h3>
+        <p>Roots are spaced along the hole outlines. A thread can follow the weave from the UVs, along the warp or the weft, or point into the hole: straight across the edge, or toward the middle of the hole, the average of its outline. Flow blends the two. A weave thread can unravel either way along its line, so it's turned to face the hole before blending, which stops the two directions cancelling out. Without UVs, threads simply point into the hole.</p>
       </div>
       <div>
         <h3>One system, used twice</h3>
-        <p>Fray and strays are the same node group on two modifiers with different settings, so there's one system to maintain and every fix lands in both. Clumping pulls threads towards a few random guide threads, curl is a helix around each thread, frizz is noise, and droop grows towards the tip.</p>
+        <p>Fray and strays are the same node group on two modifiers with different settings, so there's one system to maintain and every fix lands in both. Clumping pulls thread tips towards a few random guide threads, or, set below zero, gathers the roots into tufts that fan out. Curl is a helix around each thread, frizz is noise, and droop grows towards the tip, always falling world down, even on rotated cloth.</p>
       </div>
       <div>
         <h3>Bridges</h3>
         <p>A share of the threads look across the hole with a raycast. If the far edge is close enough, the thread spans the gap and sags in the middle, the way threads hang across a real tear.</p>
+      </div>
+      <div>
+        <h3>Stay in Hole</h3>
+        <p>A curtain stands on every hole edge, and a ray from each root crosses the hole until it meets the far side. Threads that would reach past it stop at 90% of the gap. The same ray guides Follow Curvature.</p>
       </div>
       <div>
         <h3>Surface contact</h3>
@@ -190,6 +235,34 @@
         <p>A curve you draw on the cloth becomes a twisted bundle of fibres. It remembers its spot on the rest shape and its height above the surface, so it follows the cloth when it moves.</p>
       </div>
     </div>
+
+    <h3 class="sub">Following the cloth</h3>
+    <p class="sub-text">Straight threads leave a curved surface: on a sleeve they stick out, and inside a fold they dig in. My first Follow Curvature measured how the cloth bent just behind each root and kept bending at that rate. On sculpted cloth it picked up every small wrinkle, and the threads bent at random.</p>
+    <p class="sub-text">The version that shipped looks across the hole instead. The Stay in Hole ray finds the matching point on the far edge, and each thread follows a smooth curve that leaves its root flat on the cloth and arrives at the far edge's height. It follows the shape of the missing cloth rather than its wrinkles. On a test sleeve it halved the gap between thread tips and the true surface, from 10.6 mm to 4.9 mm.</p>
+    <figure class="diagram" role="img" aria-label="Diagram of a curved cloth seen side on, with a hole in it. A straight thread from the root follows the tangent and stands well off the missing surface. A ray carries on along the tangent to the curtain on the far edge, which gives the far edge's height. The fitted thread curves from the root towards that height and stays on the missing surface.">
+      <svg viewBox="0 0 780 210" xmlns="http://www.w3.org/2000/svg">
+        <!-- cloth, the missing surface over the hole, and the curtain on the far edge -->
+        <path class="wire" style="stroke-width: 3" d="M120 179.2 A500 500 0 0 1 300 108.2 M520 117.2 A500 500 0 0 1 660 179.2"></path>
+        <path class="wire" style="stroke-dasharray: 4 5" d="M300 108.2 A500 500 0 0 1 520 117.2"></path>
+        <path class="wire" style="stroke-dasharray: 2 3" d="M520 52 V152"></path>
+        <!-- straight thread, then the ray carrying on to the curtain -->
+        <path class="wire" d="M300 108.2 L472.1 76.7"></path>
+        <path class="wire" style="stroke-dasharray: 2 4" d="M472.1 76.7 L513.1 69.2"></path>
+        <path class="head" d="M520 67.9 L513.7 72.6 L512.5 65.7 Z"></path>
+        <!-- the fitted thread -->
+        <path style="fill: none; stroke: var(--accent); stroke-width: 2.5" d="M300.0 108.2 L308.6 106.7 L317.3 105.3 L326.0 104.2 L334.7 103.1 L343.4 102.3 L352.2 101.6 L361.0 101.0 L369.8 100.6 L378.6 100.4 L387.5 100.3 L396.4 100.4 L405.4 100.7 L414.3 101.1 L423.3 101.6 L432.4 102.4 L441.4 103.2 L450.5 104.3 L459.6 105.5 L468.8 106.8 L477.9 108.3"></path>
+        <circle class="head" cx="300" cy="108.2" r="4"></circle>
+        <circle class="head" cx="520" cy="117.2" r="4"></circle>
+        <!-- labels -->
+        <text class="t-soft" x="294" y="130" text-anchor="end">root</text>
+        <text class="t-soft" x="530" y="108">far edge</text>
+        <text class="t-soft" x="392" y="72" text-anchor="middle">straight thread</text>
+        <text class="t-soft" x="530" y="64">ray meets the far edge's curtain</text>
+        <text x="390" y="130" text-anchor="middle">fitted thread</text>
+        <text class="t-soft" x="390" y="148" text-anchor="middle">on the surface the cloth would have had</text>
+        <text class="t-soft" x="140" y="200">cloth</text>
+      </svg>
+    </figure>
 
     <h3 class="sub">On moving cloth</h3>
     <p class="sub-text">Threads grown on a deforming surface flicker, because their roots move from frame to frame. Roots and the lip are worked out once on the cloth's rest shape, then carried onto the moving surface. The thread count stays steady and the roots stay within half a millimetre of the cloth.</p>
@@ -244,7 +317,7 @@
       </div>
       <div>
         <h3>Version stamps</h3>
-        <p>Each node group carries a version stamp. If a file was made with an older Unravel, the panel offers to update its node groups while keeping every setting and the paint.</p>
+        <p>Each node group carries a version stamp. If a file was made with an older Unravel, the panel offers to update its node groups while keeping every setting and the paint. New options arrive switched off, so an updated file looks the same until you change them.</p>
       </div>
     </div>
 
@@ -253,16 +326,17 @@
       <div>
         <div class="prose"><p>Everything lives in one tab in the sidebar. Every setting has a tooltip, every seed has a button for a quick new variation, and the help button opens a short guide.</p></div>
         <ol class="tour">
-          <li><b>Presets</b>Eight cloth looks, from burlap to gauze, as a starting point.</li>
-          <li><b>Scale</b>Set from the scene's unit scale automatically, so threads look right at any size.</li>
+          <li><b>Presets and Scale</b>Eight cloth looks, from burlap to gauze, and a scale set from the scene's units so threads look right at any size.</li>
           <li><b>Apply Unravel</b>Swaps the cloth's own mesh for the result, keeping names, parenting and rig links.</li>
-          <li><b>Paint Tears</b>Switches straight to weight painting on the right group. Done Painting switches back.</li>
-          <li><b>Tear settings</b>Hole size, edge noise and smoothing, detail, and the lip's thickness and width.</li>
+          <li><b>Paint Tears</b>Switches straight to weight painting on the right group, with the hole, edge and detail settings below it.</li>
+          <li><b>Detect Holes</b>Finds the holes already in the mesh. Ignore Boundaries and Boundary Size keep hems and openings out, and the line under them says what was found.</li>
           <li><b>Bake Tears</b>Cuts only the holes into the mesh, ready for a cloth simulation.</li>
+          <li><b>Threads</b>Fray and stray layers, each with Shape, Direction, Style, Bridges and Surface Contact groups that open and close on their own.</li>
+          <li><b>Direction</b>Flow, Aim, Direction Random, Follow Curvature and Stay in Hole.</li>
         </ol>
-        <div class="prose"><p>All the actions are also in the Object menu and in search, and the Make Unravel step is in the right-click menu.</p></div>
+        <div class="prose"><p>All the actions are also in the Object menu and in search, the Make Unravel step is in the right-click menu, and Mark as Tear and Clear Tear are in Edit Mode's Edge menu. In Solid view the panel also points out that thread width only shows in Material Preview and Rendered view.</p></div>
       </div>
-      <figure class="panel-shot wide"><img src="images/unravel/panel.png" width="246" height="388" alt="The Unravel sidebar tab, showing Presets, Scale, Apply Unravel and the Tears settings with Paint Tears and Bake Tears."></figure>
+      <figure class="panel-shot wide"><img src="images/unravel/panel-v1.1.png" width="413" height="1086" alt="The Unravel sidebar tab in 1.1: Presets, Scale and Apply Unravel, the Tears settings with Detect Holes, Bake Tears, and the Threads section with Fray Threads open on its Shape and Direction groups." loading="lazy"></figure>
     </div>
   </main>
 
