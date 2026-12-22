@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- nothing outside this folder can run or load here -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="generator" content="Zenith public map" />
+    <meta name="zenith-map" content="d018824913" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#212f3a" />
+    <title>Zenith · Paraminder Dhiman</title>
+    <meta name="description" content="A living 3D map of everything I build. Every planet is a project, and what circles it are its files." />
+    <meta name="author" content="Paraminder Dhiman" />
+    <meta name="copyright" content="Paraminder Dhiman. All rights reserved." />
+    <meta property="og:title" content="Zenith · a living map of my projects" />
+    <meta property="og:description" content="Take the tour, or fly through it yourself. Every planet is a project." />
+    <meta property="og:type" content="website" />
+    <!-- The loading screen is styled here, so it paints before any script arrives. -->
+    <style>html,body{background:#212f3a;height:100%;margin:0}#loader{z-index:100;color:#e9f1f6;background:radial-gradient(90% 70% at 50% 45%,#273743,#212f3a 55%,#1a252e);place-items:center;font:500 14px/1.45 Manrope,system-ui,sans-serif;transition:opacity .7s;display:grid;position:fixed;inset:0}#loader.out{opacity:0;pointer-events:none}#loader .ld{text-align:center;width:min(320px,80%)}#loader .lstar{width:150px;height:150px;margin:0 auto;display:block}#loader .rays{transform-origin:0 0;animation:40s linear infinite zspin}#loader .orb{transform-origin:0 0;animation:6s linear infinite zspin}@keyframes zspin{to{transform:rotate(360deg)}}#loader .lw{letter-spacing:.02em;margin-top:6px;font:600 22px Unbounded,system-ui,sans-serif}#loader .lbar{background:#ffffff1a;border-radius:99px;height:4px;margin-top:18px;overflow:hidden}#loader .lbar i{background:linear-gradient(90deg,#4d9ccc,#9fd6ff);border-radius:99px;width:0;height:100%;display:block}#loader .lstep{color:#8396a3;justify-content:space-between;gap:12px;margin-top:8px;font-size:12.5px;display:flex}#loader .lstep span:last-child{font-variant-numeric:tabular-nums}#loader.err .lstep{color:#ffb46b;display:block}#loader.err .lbar,#loader.err .lpct{display:none}@media (prefers-reduced-motion:reduce){#loader .rays,#loader .orb{animation:none}}</style>
+    <script type="module" crossorigin src="./zenith.js?v=4d3c6d7ce1"></script>
+    <link rel="stylesheet" crossorigin href="./zenith.css?v=0e1891e096">
+  </head>
+  <body>
+    <div id="loader" role="progressbar" aria-label="Loading the map" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="ld">
+        <svg class="lstar" viewBox="-75 -75 150 150" aria-hidden="true">
+          <defs>
+            <radialGradient id="zsg" cx="-.25" cy="-.3" r="1.2"><stop offset="0" stop-color="#fff6e4" /><stop offset=".55" stop-color="#ffd59a" /><stop offset="1" stop-color="#e9963f" /></radialGradient>
+            <clipPath id="zsc"><circle r="30" /></clipPath>
+          </defs>
+          <circle r="58" fill="none" stroke="rgba(255,255,255,.13)" stroke-dasharray="2 5" />
+          <g class="rays" stroke="#f3dcb4" stroke-width="2.4" stroke-linecap="round" opacity=".55"><path d="M0-39v-9M0 39v9M-39 0h-9M39 0h9M27.6-27.6l6.4-6.4M-27.6 27.6l-6.4 6.4M27.6 27.6l6.4 6.4M-27.6-27.6l-6.4-6.4" /></g>
+          <circle r="30" fill="url(#zsg)" />
+          <g clip-path="url(#zsc)"><circle cx="13" cy="12" r="34" fill="none" stroke="rgba(150,70,20,.32)" stroke-width="14" /><circle cx="-8" cy="6" r="4.2" fill="#c9792e" stroke="#0e171d" stroke-width="1.6" /><circle cx="9" cy="-9" r="2.6" fill="#c9792e" stroke="#0e171d" stroke-width="1.4" /><circle cx="4" cy="15" r="2" fill="#c9792e" stroke="#0e171d" stroke-width="1.2" /></g>
+          <circle r="30" fill="none" stroke="#0e171d" stroke-width="3" />
+          <g class="orb"><circle cx="58" cy="0" r="5" fill="#7fc8ff" stroke="#0e171d" stroke-width="2" /></g>
+        </svg>
+        <div class="lw">Zenith</div>
+        <div class="lbar"><i></i></div>
+        <div class="lstep"><span class="ltext">Starting up</span><span class="lpct">0%</span></div>
+      </div>
+    </div>
+    <div id="app"></div>
+    <noscript><p style="position: relative; z-index: 101; padding: 24px; color: #e9f1f6">This map needs JavaScript. <a href="../" style="color: #9fd6ff">Back to the portfolio</a></p></noscript>
+  </body>
+</html>

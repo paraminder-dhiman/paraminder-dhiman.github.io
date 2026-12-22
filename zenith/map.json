@@ -1,0 +1,2005 @@
+{
+ "_about": "A read-only copy of a Zenith map. All rights reserved.",
+ "format": "zenith-public",
+ "format_version": 2,
+ "app_version": "",
+ "made_at": "2026-12-22",
+ "statuses": [
+  {
+   "id": "idea",
+   "name": "Idea",
+   "color": "#c7a6ff",
+   "look": "idea"
+  },
+  {
+   "id": "planning",
+   "name": "Planning",
+   "color": "#f2c46d",
+   "look": "planning"
+  },
+  {
+   "id": "progress",
+   "name": "In progress",
+   "color": "#ffa24d",
+   "look": "progress"
+  },
+  {
+   "id": "parked",
+   "name": "Parked",
+   "color": "#b7d3e6",
+   "look": "parked"
+  },
+  {
+   "id": "live",
+   "name": "Live",
+   "color": "#7ef0a0",
+   "look": "live"
+  },
+  {
+   "id": "passed",
+   "name": "Let go",
+   "color": "#a9b8c6",
+   "look": "dropped"
+  }
+ ],
+ "machines": [
+  {
+   "id": "nova",
+   "name": "Nova",
+   "what": "Nova is my home server, and it runs my apps day and night.",
+   "why": "I wanted my tools on hardware I own.",
+   "points": [
+    "Unraid, with one Docker container per app",
+    "Ryzen 9 5900X, 64 GB of memory, RTX 2070 Super",
+    "Every machine on this map is a black hole"
+   ],
+   "tech": [
+    "Each system has its own lane, as wide as the system, so two never touch.",
+    "Positions come from the clock, so every screen shows the same sky and nothing has to be saved.",
+    "Zenith can restart an app, but it never gets control of Docker."
+   ]
+  },
+  {
+   "id": "nox",
+   "name": "Nox",
+   "what": "Nox is my workstation, where my Unreal, Blender and game projects live.",
+   "why": "It's only on while I use it, so the map treats a sleeping computer as normal.",
+   "points": [
+    "Purple disc, where Nova's is orange",
+    "On my own map, its systems turn grey while it sleeps",
+    "Red is kept for things that are really broken"
+   ],
+   "tech": [
+    "When Nox is off, a scan keeps the last file list, so nothing looks deleted.",
+    "Files are read through a share that can't be written to, and saved through a small helper program.",
+    "Git runs on Nox itself, because over a network share it's slow and can damage a repo."
+   ]
+  }
+ ],
+ "systems": [
+  {
+   "id": "s1",
+   "color": "#71c9e3",
+   "x": -2380,
+   "y": -420,
+   "name": "Private system",
+   "anonymous": true
+  },
+  {
+   "id": "s2",
+   "color": "#8fa8ff",
+   "x": -1500,
+   "y": -2700,
+   "name": "Clusters"
+  },
+  {
+   "id": "s3",
+   "color": "#c7a6ff",
+   "x": 0,
+   "y": -1820,
+   "name": "Shipyard"
+  },
+  {
+   "id": "s4",
+   "color": "#ffb46b",
+   "x": 2380,
+   "y": -840,
+   "name": "Shaders"
+  },
+  {
+   "id": "s5",
+   "color": "#f2a65a",
+   "x": 2240,
+   "y": 1400,
+   "name": "Blender"
+  },
+  {
+   "id": "s6",
+   "color": "#c7a6ff",
+   "x": -10,
+   "y": 1785,
+   "name": "Games"
+  },
+  {
+   "id": "s7",
+   "color": "#ffe28a",
+   "x": -2520,
+   "y": 1540,
+   "name": "Observatory"
+  }
+ ],
+ "planets": [
+  {
+   "id": "p1",
+   "system": "s1",
+   "status": "live",
+   "type": "ocean",
+   "seed": 0.1438692235393083,
+   "palette": 1672,
+   "rings": true,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project",
+   "emblem": "24e9b3e048",
+   "anonymous": true
+  },
+  {
+   "id": "p2",
+   "system": "s1",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.9634692846111399,
+   "palette": 1306,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 2",
+   "emblem": "d6461a13ab",
+   "anonymous": true
+  },
+  {
+   "id": "p3",
+   "system": "s1",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.6568306723190723,
+   "palette": 1311,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 3",
+   "emblem": "08da9b8c47",
+   "anonymous": true
+  },
+  {
+   "id": "p4",
+   "system": "s1",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.32171870016585913,
+   "palette": 1590,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 4",
+   "emblem": "0db5b8aed6",
+   "anonymous": true
+  },
+  {
+   "id": "p5",
+   "system": "s1",
+   "status": "live",
+   "type": "rocky",
+   "seed": 0.7715504218664911,
+   "palette": 1239,
+   "rings": true,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 5",
+   "emblem": "f15952d92a",
+   "anonymous": true
+  },
+  {
+   "id": "p6",
+   "system": "s1",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.916,
+   "palette": 0,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 6",
+   "emblem": "afc4c08770",
+   "anonymous": true
+  },
+  {
+   "id": "p7",
+   "system": "s1",
+   "status": "live",
+   "type": "rocky",
+   "seed": 0.46804357070961033,
+   "palette": 1482,
+   "rings": true,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 7",
+   "emblem": "76c1ef09cc",
+   "anonymous": true
+  },
+  {
+   "id": "p8",
+   "system": "s1",
+   "status": "live",
+   "type": "gas",
+   "seed": 0.6090907728555668,
+   "palette": 788,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 16,
+    "satellite": 5,
+    "asteroid": 1
+   },
+   "git": {
+    "commits": 19,
+    "recent": 19
+   },
+   "repo_kb": 202,
+   "name": "Private project 8",
+   "emblem": "97333eb763",
+   "anonymous": true
+  },
+  {
+   "id": "p9",
+   "system": "s1",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.43370537902124195,
+   "palette": 1074,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 6,
+    "satellite": 0,
+    "asteroid": 10
+   },
+   "git": {
+    "commits": 7,
+    "recent": 7
+   },
+   "repo_kb": 437,
+   "name": "Private project 9",
+   "emblem": "afcf241e62",
+   "anonymous": true
+  },
+  {
+   "id": "p10",
+   "system": "s1",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.34547394249784646,
+   "palette": 1464,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 1,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 10",
+   "emblem": "23ddbaeadf",
+   "anonymous": true
+  },
+  {
+   "id": "p11",
+   "system": "s1",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.714,
+   "palette": 0,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 4,
+    "satellite": 3,
+    "asteroid": 0
+   },
+   "git": {
+    "commits": 23,
+    "recent": 23
+   },
+   "repo_kb": 60,
+   "name": "Private project 11",
+   "emblem": "bcbbd6dc65",
+   "anonymous": true
+  },
+  {
+   "id": "p12",
+   "system": "s1",
+   "status": "planning",
+   "type": "crystal",
+   "seed": 0.8439279008816395,
+   "palette": 1207,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": null,
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "built": 100.0,
+   "name": "Private project 12",
+   "emblem": "29775ef02f",
+   "anonymous": true
+  },
+  {
+   "id": "p13",
+   "system": "s1",
+   "status": "idea",
+   "type": "crystal",
+   "seed": 0.987,
+   "palette": 0,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": null,
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Private project 13",
+   "emblem": "0bb1a2b327",
+   "anonymous": true
+  },
+  {
+   "id": "p14",
+   "system": "s2",
+   "status": "idea",
+   "type": "ocean",
+   "seed": 0.612,
+   "palette": 0,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": null,
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Immich and Nextcloud",
+   "emblem": "Immich and Nextcloud",
+   "what": "Photos and files on Nova"
+  },
+  {
+   "id": "p15",
+   "system": "s3",
+   "status": "progress",
+   "type": "ocean",
+   "seed": 0.741,
+   "palette": 0,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 25,
+    "satellite": 10,
+    "asteroid": 0
+   },
+   "built": 50.0,
+   "git": {
+    "commits": 8,
+    "recent": 8
+   },
+   "repo_kb": 42,
+   "name": "Private project 14",
+   "emblem": "d9610f0153",
+   "anonymous": true
+  },
+  {
+   "id": "p16",
+   "system": "s3",
+   "status": "live",
+   "type": "lava",
+   "seed": 0.44575330297695337,
+   "palette": 1746,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 85,
+    "satellite": 9,
+    "asteroid": 10
+   },
+   "git": {
+    "commits": 22,
+    "recent": 22
+   },
+   "repo_kb": 400,
+   "name": "Pulsar",
+   "emblem": "Pulsar",
+   "moons": {
+    "doc": 3,
+    "other": 2,
+    "code": 60,
+    "web": 20
+   },
+   "what": "Pulsar is a payroll and attendance app I built for a small business.",
+   "why": "Pay should come straight from the clock-ins, with nobody copying numbers by hand.",
+   "points": [
+    "Clock-ins fly in, and payroll records fly out",
+    "The station near Nova is the attendance machine",
+    "Ships are live on my own map and replays here"
+   ],
+   "tech": [
+    "The attendance machine can't send its data, so Pulsar fetches the clock-ins on a schedule.",
+    "The pay rules sit in their own files, so they can be tested by themselves.",
+    "Pulsar never waits for the map, so payroll works the same when Zenith is off."
+   ]
+  },
+  {
+   "id": "p17",
+   "system": "s3",
+   "status": "progress",
+   "type": "lava",
+   "seed": 0.4557016892356517,
+   "palette": 1269,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "built": 75.0,
+   "name": "Ollama",
+   "emblem": "Ollama",
+   "what": "Runs language models on my own server.",
+   "why": "I wanted something for small daily tasks that runs on my own hardware.",
+   "points": [
+    "Writes the one-line file descriptions in Zenith"
+   ]
+  },
+  {
+   "id": "p18",
+   "system": "s3",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.3185625493387271,
+   "palette": 1566,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Open WebUI",
+   "emblem": "Open WebUI",
+   "what": "A chat window for the local models.",
+   "why": "It makes them as easy to open as any other app."
+  },
+  {
+   "id": "p19",
+   "system": "s3",
+   "status": "progress",
+   "type": "gas",
+   "seed": 0.42068501716236006,
+   "palette": 1665,
+   "rings": false,
+   "kind": [
+    "project",
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 159,
+    "satellite": 11,
+    "asteroid": 8
+   },
+   "built": 91.0,
+   "git": {
+    "commits": 39,
+    "recent": 39
+   },
+   "repo_kb": 12731,
+   "name": "Zenith",
+   "emblem": "Zenith",
+   "moons": {
+    "other": 3,
+    "doc": 3,
+    "web": 83,
+    "code": 70
+   },
+   "what": "Zenith is a map of everything I build. Every planet is a project or an app.",
+   "why": "My work was spread over two computers and many repos, and I wanted it in one place.",
+   "points": [
+    "Moons are code and docs, satellites are config files, asteroids are images and models",
+    "Three.js in front, FastAPI and SQLite behind",
+    "This page is a read-only copy"
+   ],
+   "tech": [
+    "Zenith scans each project's folder and sorts the files by type, so I don't keep lists by hand.",
+    "A planet shows at most 15 moons and satellites, so a large project doesn't bury it.",
+    "It began as a tilted 2.5D map, and I rebuilt it in real 3D after seeing a mockup."
+   ]
+  },
+  {
+   "id": "p20",
+   "system": "s4",
+   "status": "live",
+   "type": "lava",
+   "seed": 0.73308034557458,
+   "palette": 1347,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 6,
+    "satellite": 1,
+    "asteroid": 1
+   },
+   "git": {
+    "commits": 9,
+    "recent": 9
+   },
+   "repo_kb": 136,
+   "name": "Black Hole Shader",
+   "emblem": "Black hole shader",
+   "moons": {
+    "other": 2,
+    "doc": 2,
+    "shader": 2
+   },
+   "what": "A real-time black hole for Unreal Engine, free on Fab.",
+   "why": "Version 1 only approximated the bending of light. Version 2 uses the real equation and keeps the look.",
+   "points": [
+    "One shader on one sphere",
+    "Doppler and temperature colours can be switched off",
+    "Bends whatever sky the scene has"
+   ],
+   "tech": [
+    "Steps are small inside the disk and longer outside it, but never long enough to skip it.",
+    "Each bend is split in two halves, before and after the move, which keeps the thin ring sharp.",
+    "A version for a spinning hole was accurate but lost the foggy look, so I dropped it."
+   ],
+   "links": [
+    {
+     "label": "Fab",
+     "url": "https://www.fab.com/listings/a15ec3ff-d601-4c25-8338-f12082425b43"
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "system": "s4",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.5820654810996444,
+   "palette": 1532,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 2,
+    "satellite": 0,
+    "asteroid": 6
+   },
+   "git": {
+    "commits": 2,
+    "recent": 2
+   },
+   "repo_kb": 2741,
+   "name": "Toon Shader",
+   "emblem": "Toon shader",
+   "moons": {
+    "other": 1,
+    "doc": 1
+   },
+   "what": "A toon look for Unreal Engine that keeps a project's own materials, on Fab.",
+   "why": "One post-process pass works on any project, so I chose it over a material for every asset.",
+   "points": [
+    "Hatching in the shadows, outlines that thin with distance",
+    "Four presets: Default, Cel, Painterly and Sketch",
+    "About 0.5 ms at 1440p on my machine"
+   ],
+   "tech": [
+    "The image is divided by everything the surface reflects, so only the light gets stylised.",
+    "Hatching is fixed to the world, because lines drawn on the screen slid when the camera moved.",
+    "Each pixel predicts its flat surface, and gets an outline where a neighbour falls behind it."
+   ],
+   "links": [
+    {
+     "label": "Fab",
+     "url": "https://www.fab.com/listings/150bf056-1900-4ca0-8e75-e615ab354023"
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "system": "s5",
+   "status": "live",
+   "type": "lava",
+   "seed": 0.05737325878378341,
+   "palette": 1856,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 25,
+    "satellite": 2,
+    "asteroid": 25
+   },
+   "git": {
+    "commits": 34,
+    "recent": 34
+   },
+   "repo_kb": 25252,
+   "name": "Black Hole Studio",
+   "emblem": "Black Hole Studio",
+   "moons": {
+    "other": 2,
+    "doc": 3,
+    "code": 20
+   },
+   "what": "A Blender add-on that builds and renders black holes, on Blender Extensions.",
+   "why": "The real maths is slow to set up by hand.",
+   "points": [
+    "Looks up light paths from a table traced once",
+    "Sliders start at real physics and can go past it"
+   ],
+   "links": [
+    {
+     "label": "Extensions",
+     "url": "https://extensions.blender.org/add-ons/blackhole-studio/"
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "system": "s5",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.8347330220552014,
+   "palette": 1806,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 7,
+    "satellite": 2,
+    "asteroid": 8
+   },
+   "git": {
+    "commits": 24,
+    "recent": 24
+   },
+   "repo_kb": 50480,
+   "name": "Unravel",
+   "emblem": "Unravel",
+   "moons": {
+    "other": 1,
+    "doc": 3,
+    "code": 3
+   },
+   "what": "Torn and frayed cloth edges for Blender, on Blender Extensions.",
+   "why": "Artists already know weight painting, so a tear is something you paint.",
+   "points": [
+    "Geometry Nodes make the tears and the threads",
+    "Eight fabric presets, from burlap to gauze"
+   ],
+   "links": [
+    {
+     "label": "Extensions",
+     "url": "https://extensions.blender.org/add-ons/unravel/"
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "system": "s5",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.18095122621749327,
+   "palette": 1226,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 3,
+    "satellite": 2,
+    "asteroid": 0
+   },
+   "git": {
+    "commits": 2,
+    "recent": 2
+   },
+   "repo_kb": 22,
+   "name": "UV Island Colorizer",
+   "emblem": "UV Island Colorizer",
+   "moons": {
+    "other": 1,
+    "doc": 1,
+    "code": 1
+   },
+   "what": "Gives every UV island its own colour in Blender, on Blender Extensions.",
+   "why": "A wrong seam is hard to spot in grey and easy to spot in colour.",
+   "points": [
+    "Works on many meshes at once",
+    "Can bake the colours to an image"
+   ],
+   "links": [
+    {
+     "label": "Extensions",
+     "url": "https://extensions.blender.org/add-ons/uv-island-colorizer/"
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "system": "s5",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.723,
+   "palette": 0,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 3,
+    "satellite": 2,
+    "asteroid": 0
+   },
+   "git": {
+    "commits": 2,
+    "recent": 2
+   },
+   "repo_kb": 19,
+   "name": "Positive Mirror",
+   "emblem": "Positive Mirror",
+   "moons": {
+    "other": 1,
+    "doc": 1,
+    "code": 1
+   },
+   "what": "Mirrors objects in Blender without a negative scale.",
+   "why": "Many exporters and game engines handle a negative scale badly.",
+   "points": [
+    "Never changes the mesh",
+    "Free on GitHub"
+   ],
+   "links": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/paraminder-dhiman/positive-mirror"
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "system": "s6",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.4581607981979803,
+   "palette": 1422,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 38,
+    "satellite": 5,
+    "asteroid": 7
+   },
+   "git": {
+    "commits": 15,
+    "recent": 15
+   },
+   "repo_kb": 181,
+   "name": "The Last Arpeggio",
+   "emblem": "The Last Arpeggio",
+   "moons": {
+    "other": 1,
+    "code": 32,
+    "doc": 5
+   },
+   "what": "It plays MIDI songs on the in-game guitar in The Last of Us Part II.",
+   "why": "I rebuilt my script as an app, so people who never use a terminal can play their own songs.",
+   "points": [
+    "Suggests the likely melody in a MIDI file",
+    "Fits songs to the guitar's 30 notes and 24 chords",
+    "Previews songs without the game"
+   ],
+   "tech": [
+    "Most notes can be played from several spots, so the app works out the quickest route.",
+    "To make a song fit, it tries octave shifts first, because they keep the key.",
+    "It moves the mouse and not a virtual controller, so there's no extra driver to install."
+   ],
+   "links": [
+    {
+     "label": "GitHub",
+     "url": "https://github.com/paraminder-dhiman/last-arpeggio"
+    },
+    {
+     "label": "Download",
+     "url": "https://github.com/paraminder-dhiman/last-arpeggio/releases/tag/v0.1.1"
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "system": "s7",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.42855861844963483,
+   "palette": 1810,
+   "rings": false,
+   "kind": [
+    "project"
+   ],
+   "machine": "nox",
+   "files": {
+    "moon": 24,
+    "satellite": 2,
+    "asteroid": 154
+   },
+   "git": {
+    "commits": 49,
+    "recent": 49
+   },
+   "repo_kb": 27098,
+   "name": "Portfolio",
+   "emblem": "Portfolio",
+   "moons": {
+    "other": 1,
+    "web": 20,
+    "doc": 3
+   },
+   "what": "The site this map is part of.",
+   "why": "I wanted plain pages that load fast.",
+   "points": [
+    "HTML and CSS on GitHub Pages",
+    "Published from Zenith"
+   ]
+  },
+  {
+   "id": "p28",
+   "system": "s2",
+   "status": "live",
+   "type": "rocky",
+   "seed": 0.30301215947254334,
+   "palette": 1845,
+   "rings": true,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "AdGuard Home",
+   "emblem": "AdGuard Home",
+   "what": "Answers DNS for the whole house and blocks ads and trackers.",
+   "why": "It covers every phone and TV with nothing to install on them."
+  },
+  {
+   "id": "p29",
+   "system": "s2",
+   "status": "live",
+   "type": "rocky",
+   "seed": 0.011196875463049372,
+   "palette": 1719,
+   "rings": true,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Nginx Proxy Manager",
+   "emblem": "Nginx Proxy Manager",
+   "what": "Sends each web address to the right app.",
+   "why": "All web traffic comes in through one place, so there's one place to secure.",
+   "points": [
+    "Holds the certificates for HTTPS"
+   ]
+  },
+  {
+   "id": "p30",
+   "system": "s2",
+   "status": "live",
+   "type": "rocky",
+   "seed": 0.1076889414832728,
+   "palette": 1906,
+   "rings": true,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Cloudflare tunnel",
+   "emblem": "Cloudflare tunnel",
+   "what": "Brings outside visits into the home network.",
+   "why": "It connects outward from the server, so no app needs an open port."
+  },
+  {
+   "id": "p31",
+   "system": "s2",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.31683071138505103,
+   "palette": 1278,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Uptime Kuma",
+   "emblem": "Uptime Kuma",
+   "what": "Watches the server's apps and reports when one goes down.",
+   "why": "I want to hear about a problem before someone has to tell me.",
+   "points": [
+    "Checks every app once a minute"
+   ]
+  },
+  {
+   "id": "p32",
+   "system": "s2",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.09816099436785086,
+   "palette": 1426,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "UpSnap",
+   "emblem": "UpSnap",
+   "what": "Wakes the home computers over the network.",
+   "why": "Computers can stay off when nobody needs them."
+  },
+  {
+   "id": "p33",
+   "system": "s2",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.22511279848514532,
+   "palette": 1751,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Speedtest Tracker",
+   "emblem": "Speedtest Tracker",
+   "what": "Tests the home internet speed on a schedule.",
+   "why": "The history shows whether the line is slow or it's just one site."
+  },
+  {
+   "id": "p34",
+   "system": "s2",
+   "status": "live",
+   "type": "ice",
+   "seed": 0.33828198266161036,
+   "palette": 1675,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Nutify",
+   "emblem": "Nutify",
+   "what": "Watches the battery backup and shuts the server down safely in a power cut.",
+   "why": "A clean shutdown protects the drives."
+  },
+  {
+   "id": "p35",
+   "system": "s2",
+   "status": "live",
+   "type": "crystal",
+   "seed": 0.9935361494516644,
+   "palette": 1607,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Homarr",
+   "emblem": "Homarr",
+   "what": "One dashboard for every service at home.",
+   "why": "It's the page to open when you don't remember where something is."
+  },
+  {
+   "id": "p36",
+   "system": "s2",
+   "status": "live",
+   "type": "ocean",
+   "seed": 0.08194628498355849,
+   "palette": 1544,
+   "rings": false,
+   "kind": [
+    "app"
+   ],
+   "machine": "nova",
+   "files": {
+    "moon": 0,
+    "satellite": 0,
+    "asteroid": 0
+   },
+   "name": "Grist",
+   "emblem": "Grist",
+   "what": "A spreadsheet that is also a database.",
+   "why": "The people who own the data can read and fix it themselves.",
+   "points": [
+    "Holds the records for Pulsar"
+   ]
+  }
+ ],
+ "outposts": [
+  {
+   "id": "o1",
+   "kind": "device",
+   "name": "Device",
+   "machine": "nova"
+  },
+  {
+   "id": "o2",
+   "kind": "relay",
+   "name": "Discord station",
+   "machine": "nova"
+  }
+ ],
+ "ships": [
+  {
+   "from": "p11",
+   "to": "p7",
+   "color": "#7fe3ff",
+   "mode": "events"
+  },
+  {
+   "from_outpost": "o1",
+   "to": "p16",
+   "color": "#9be07a",
+   "mode": "events",
+   "label": "Punches"
+  },
+  {
+   "from": "p16",
+   "to": "p36",
+   "color": "#7fe3ff",
+   "mode": "events",
+   "label": "Payroll rows"
+  },
+  {
+   "from": "p16",
+   "to_outpost": "o2",
+   "color": "#8f9cff",
+   "mode": "events",
+   "label": "Pulsar posts"
+  },
+  {
+   "from": "p8",
+   "to_outpost": "o2",
+   "color": "#c4a8ff",
+   "mode": "events"
+  },
+  {
+   "from": "p11",
+   "to_outpost": "o2",
+   "color": "#ffd27a",
+   "mode": "events"
+  },
+  {
+   "from": "p1",
+   "to_net": true,
+   "color": "#e8a8ff",
+   "mode": "events"
+  },
+  {
+   "from": "p2",
+   "to": "p4",
+   "color": "#ffb36b",
+   "mode": "events"
+  },
+  {
+   "from": "p2",
+   "to": "p3",
+   "color": "#ffb36b",
+   "mode": "events"
+  },
+  {
+   "from": "p1",
+   "to": "p2",
+   "color": "#c4a8ff",
+   "mode": "events"
+  },
+  {
+   "from": "p3",
+   "to": "p7",
+   "color": "#9be07a",
+   "mode": "events"
+  },
+  {
+   "from": "p4",
+   "to": "p7",
+   "color": "#9be07a",
+   "mode": "events"
+  },
+  {
+   "from": "p3",
+   "to": "p5",
+   "color": "#7fd4ff",
+   "mode": "events"
+  },
+  {
+   "from": "p4",
+   "to": "p5",
+   "color": "#7fd4ff",
+   "mode": "events"
+  },
+  {
+   "from": "p5",
+   "to_net": true,
+   "color": "#7fe3ff",
+   "mode": "events"
+  },
+  {
+   "from": "p7",
+   "to_net": true,
+   "color": "#5fe0b0",
+   "mode": "events"
+  },
+  {
+   "from": "p15",
+   "to_outpost": "o2",
+   "color": "#7fe3ff",
+   "mode": "events"
+  }
+ ],
+ "places": {
+  "wormhole": {
+   "title": "Wormhole",
+   "sub": "The internet",
+   "what": "The wormhole is the internet, and ships that leave the house fly into it.",
+   "why": "On my own map its rings turn red when the connection is down."
+  },
+  "claude": {
+   "title": "Claude",
+   "sub": "Dock beside the wormhole",
+   "what": "This project is built with AI assistance."
+  }
+ },
+ "tours": {
+  "main": {
+   "title": "The tour",
+   "stops": [
+    {
+     "id": "why",
+     "title": "What Zenith is",
+     "at": {
+      "machine": "nova"
+     },
+     "cam": {
+      "yaw": 0,
+      "pitch": 0.5,
+      "zoom": 1.15
+     },
+     "what": "Zenith is a map of everything I build. Every planet is a project or an app.",
+     "why": "My work was spread over two computers and many repos, and I wanted it in one place.",
+     "points": [
+      "Moons are code and docs, satellites are config files, asteroids are images and models",
+      "Three.js in front, FastAPI and SQLite behind",
+      "This page is a read-only copy"
+     ],
+     "tech": [
+      "Zenith scans each project's folder and sorts the files by type, so I don't keep lists by hand.",
+      "A planet shows at most 15 moons and satellites, so a large project doesn't bury it.",
+      "It began as a tilted 2.5D map, and I rebuilt it in real 3D after seeing a mockup."
+     ]
+    },
+    {
+     "id": "nova",
+     "title": "Nova",
+     "at": {
+      "machine": "nova"
+     },
+     "cam": {
+      "yaw": 0.9,
+      "pitch": 0.34,
+      "zoom": 0.72
+     },
+     "what": "Nova is my home server, and it runs my apps day and night.",
+     "why": "I wanted my tools on hardware I own.",
+     "points": [
+      "Unraid, with one Docker container per app",
+      "Ryzen 9 5900X, 64 GB of memory, RTX 2070 Super",
+      "Every machine on this map is a black hole"
+     ],
+     "tech": [
+      "Each system has its own lane, as wide as the system, so two never touch.",
+      "Positions come from the clock, so every screen shows the same sky and nothing has to be saved.",
+      "Zenith can restart an app, but it never gets control of Docker."
+     ]
+    },
+    {
+     "id": "nox",
+     "title": "Nox",
+     "at": {
+      "machine": "nox"
+     },
+     "cam": {
+      "yaw": 0.7,
+      "pitch": 0.36,
+      "zoom": 0.75
+     },
+     "what": "Nox is my workstation, where my Unreal, Blender and game projects live.",
+     "why": "It's only on while I use it, so the map treats a sleeping computer as normal.",
+     "points": [
+      "Purple disc, where Nova's is orange",
+      "On my own map, its systems turn grey while it sleeps",
+      "Red is kept for things that are really broken"
+     ],
+     "tech": [
+      "When Nox is off, a scan keeps the last file list, so nothing looks deleted.",
+      "Files are read through a share that can't be written to, and saved through a small helper program.",
+      "Git runs on Nox itself, because over a network share it's slow and can damage a repo."
+     ]
+    },
+    {
+     "id": "network",
+     "title": "The home network",
+     "at": {
+      "system": "s2"
+     },
+     "cam": {
+      "yaw": 0.5,
+      "pitch": 0.55,
+      "zoom": 0.9
+     },
+     "what": "Three services handle what comes in and out of the house.",
+     "why": "I wanted to reach my apps from anywhere without opening the server to the internet.",
+     "points": [
+      "AdGuard Home answers DNS and blocks ads",
+      "Nginx Proxy Manager sends each address to its app",
+      "Cloudflare Tunnel brings outside visits in"
+     ],
+     "tech": [
+      "The tunnel connects outward from the server, so the router has no open ports.",
+      "AdGuard Home also hands out the network addresses, so addresses and DNS rules sit in one place.",
+      "The wormhole at the edge of the map is the internet, and Zenith checks it once a minute."
+     ]
+    },
+    {
+     "id": "pulsar",
+     "title": "Pulsar and its ships",
+     "at": {
+      "planet": "p16"
+     },
+     "cam": {
+      "yaw": 1.15,
+      "pitch": 0.42,
+      "zoom": 1.5
+     },
+     "what": "Pulsar is a payroll and attendance app I built for a small business.",
+     "why": "Pay should come straight from the clock-ins, with nobody copying numbers by hand.",
+     "points": [
+      "Clock-ins fly in, and payroll records fly out",
+      "The station near Nova is the attendance machine",
+      "Ships are live on my own map and replays here"
+     ],
+     "tech": [
+      "The attendance machine can't send its data, so Pulsar fetches the clock-ins on a schedule.",
+      "The pay rules sit in their own files, so they can be tested by themselves.",
+      "Pulsar never waits for the map, so payroll works the same when Zenith is off."
+     ],
+     "ships": true
+    },
+    {
+     "id": "bhshader",
+     "title": "Black Hole Shader",
+     "at": {
+      "planet": "p20"
+     },
+     "cam": {
+      "yaw": 1.1,
+      "pitch": 0.4,
+      "zoom": 1.05
+     },
+     "what": "A real-time black hole for Unreal Engine, free on Fab.",
+     "why": "Version 1 only approximated the bending of light. Version 2 uses the real equation and keeps the look.",
+     "points": [
+      "One shader on one sphere",
+      "Doppler and temperature colours can be switched off",
+      "Bends whatever sky the scene has"
+     ],
+     "tech": [
+      "Steps are small inside the disk and longer outside it, but never long enough to skip it.",
+      "Each bend is split in two halves, before and after the move, which keeps the thin ring sharp.",
+      "A version for a spinning hole was accurate but lost the foggy look, so I dropped it."
+     ]
+    },
+    {
+     "id": "toonshader",
+     "title": "Toon Shader",
+     "at": {
+      "planet": "p21"
+     },
+     "cam": {
+      "yaw": 0.9,
+      "pitch": 0.46,
+      "zoom": 1.05
+     },
+     "what": "A toon look for Unreal Engine that keeps a project's own materials, on Fab.",
+     "why": "One post-process pass works on any project, so I chose it over a material for every asset.",
+     "points": [
+      "Hatching in the shadows, outlines that thin with distance",
+      "Four presets: Default, Cel, Painterly and Sketch",
+      "About 0.5 ms at 1440p on my machine"
+     ],
+     "tech": [
+      "The image is divided by everything the surface reflects, so only the light gets stylised.",
+      "Hatching is fixed to the world, because lines drawn on the screen slid when the camera moved.",
+      "Each pixel predicts its flat surface, and gets an outline where a neighbour falls behind it."
+     ]
+    },
+    {
+     "id": "blender",
+     "title": "Blender tools",
+     "at": {
+      "system": "s5"
+     },
+     "cam": {
+      "yaw": 0.5,
+      "pitch": 0.48,
+      "zoom": 0.85
+     },
+     "what": "Four Blender tools for torn cloth, UV colours, safe mirroring and black holes.",
+     "why": "Each one puts a job that's slow or easy to get wrong behind a few controls.",
+     "points": [
+      "Unravel: tears and frays cloth",
+      "UV Island Colorizer: one colour per UV island",
+      "Positive Mirror: mirrors without a negative scale",
+      "Black Hole Studio: black holes with real light bending"
+     ],
+     "tech": [
+      "Unravel: a tear is a weight-painted area, because artists already know how to paint one.",
+      "Positive Mirror: reflecting an object twice gives a normal rotation, so the scale stays positive.",
+      "Black Hole Studio: light paths are traced once into an image, so each frame only looks them up."
+     ]
+    },
+    {
+     "id": "arpeggio",
+     "title": "The Last Arpeggio",
+     "at": {
+      "planet": "p26"
+     },
+     "cam": {
+      "yaw": 1.2,
+      "pitch": 0.4,
+      "zoom": 1.1
+     },
+     "what": "It plays MIDI songs on the in-game guitar in The Last of Us Part II.",
+     "why": "I rebuilt my script as an app, so people who never use a terminal can play their own songs.",
+     "points": [
+      "Suggests the likely melody in a MIDI file",
+      "Fits songs to the guitar's 30 notes and 24 chords",
+      "Previews songs without the game"
+     ],
+     "tech": [
+      "Most notes can be played from several spots, so the app works out the quickest route.",
+      "To make a song fit, it tries octave shifts first, because they keep the key.",
+      "It moves the mouse and not a virtual controller, so there's no extra driver to install."
+     ]
+    },
+    {
+     "id": "localai",
+     "title": "Local AI",
+     "at": {
+      "planet": "p17"
+     },
+     "cam": {
+      "yaw": 1.1,
+      "pitch": 0.45,
+      "zoom": 1.15
+     },
+     "what": "Nova runs its own language models, for chat and for one small job in Zenith.",
+     "why": "I wanted something for small daily tasks that runs on my own hardware.",
+     "points": [
+      "Ollama runs the models",
+      "Open WebUI is the chat window"
+     ],
+     "tech": [
+      "A small model writes one line about each file, so I can find things without opening them.",
+      "Files that hold secrets are never sent, and anything that looks like a password is blanked first.",
+      "The lines wait on a review page, and nothing is saved until I approve it."
+     ]
+    },
+    {
+     "id": "backups",
+     "title": "Backups and power cuts",
+     "at": {
+      "planet": "p34"
+     },
+     "cam": {
+      "yaw": 1.0,
+      "pitch": 0.42,
+      "zoom": 1.15
+     },
+     "what": "Nova backs up its apps every week, and shuts down safely in a power cut.",
+     "why": "The apps hold data I can't get back by installing them again.",
+     "points": [
+      "Once a week, with the last seven kept",
+      "Copies on two server drives and my workstation",
+      "A UPS tells the server when the power goes out"
+     ],
+     "tech": [
+      "I chose weekly over daily, because few people use the server on any given day.",
+      "Apps update only right after a backup, so a bad update can be rolled back.",
+      "The same problem is reported once a day at most, so one missing drive doesn't flood me with messages."
+     ]
+    },
+    {
+     "id": "working",
+     "title": "Working from Zenith",
+     "at": {
+      "planet": "p19"
+     },
+     "cam": {
+      "yaw": 1.2,
+      "pitch": 0.45,
+      "zoom": 1.2
+     },
+     "what": "On my own map I open files, edit them, commit and publish without leaving the page.",
+     "why": "Coming back to a project meant finding its folder, its repo and the place where I'd stopped.",
+     "points": [
+      "The editor is Monaco, the one inside VS Code",
+      "Claude suggests edits, and I keep or undo each block",
+      "None of these tools are in this public copy"
+     ],
+     "tech": [
+      "The server only saves in folders I've listed, so nothing in the browser can get around it.",
+      "A save first checks that the file hasn't changed since I opened it, then backs up the old version.",
+      "Git never force pushes. When both sides have changed, it stops and leaves the merge to me."
+     ],
+     "clips": true
+    },
+    {
+     "id": "publishing",
+     "title": "How this map gets published",
+     "at": {
+      "planet": "p27"
+     },
+     "cam": {
+      "yaw": 1.1,
+      "pitch": 0.45,
+      "zoom": 1.2
+     },
+     "what": "This page is a separate, read-only copy of Zenith that I build with one button.",
+     "why": "I wanted to show the real map without showing what's private in it.",
+     "points": [
+      "Every planet starts hidden",
+      "Unnamed planets are real projects kept anonymous",
+      "A snapshot from the day I built it"
+     ],
+     "tech": [
+      "Only fields on an allowed list are copied, so anything new stays out until I add it.",
+      "A scan reads every file for addresses, folder paths, tokens and private names. One match stops the build.",
+      "File names never leave my server, so the moons here are made up to match the counts."
+     ]
+    },
+    {
+     "id": "claude",
+     "title": "Claude's dock",
+     "at": {
+      "place": "claude"
+     },
+     "cam": {
+      "yaw": 0.6,
+      "pitch": 0.35,
+      "zoom": 1.25
+     },
+     "what": "This project is built with AI assistance."
+    }
+   ]
+  },
+  "made": {
+   "title": "How it was made",
+   "stops": [
+    {
+     "id": "look",
+     "title": "The painted look",
+     "at": {
+      "planet": "p19"
+     },
+     "cam": {
+      "yaw": 1.15,
+      "pitch": 0.38,
+      "zoom": 0.7
+     },
+     "what": "Light falls in hard bands, and the shadows are hatched with ink.",
+     "why": "Bloom and other screen effects need extra graphics memory, so the look is painted into each surface.",
+     "points": [
+      "Three steps of light: shadow, middle and lit",
+      "Glows are painted shapes",
+      "Everything is drawn once, straight to the screen"
+     ],
+     "tech": [
+      "Every shader finishes its own colour with shared code, so the style stays the same without an effects pass.",
+      "Hatch lines are redrawn as you zoom, so they stay about 6 pixels apart.",
+      "A star's flat glow used to cut a line across its planets, so it's now drawn behind the whole system."
+     ]
+    },
+    {
+     "id": "ink",
+     "title": "Ink outlines",
+     "at": {
+      "planet": "p21"
+     },
+     "cam": {
+      "yaw": 1.3,
+      "pitch": 0.35,
+      "zoom": 0.8
+     },
+     "what": "Planets, moons, ships and stations all have an ink line around them.",
+     "why": "The lines are a large part of what makes the map look drawn.",
+     "points": [
+      "Each line is a bigger, inside-out copy, painted dark",
+      "Lines get thinner with distance",
+      "Every outlined shape is drawn twice"
+     ],
+     "tech": [
+      "Finding edges in the finished image needs a full-screen copy, so I outline each shape instead.",
+      "The copy is pushed outward in screen pixels, so the line has an even width all around.",
+      "Very thin lines crawled from frame to frame, so they now stop at 1.3 pixels and fade."
+     ]
+    },
+    {
+     "id": "sky",
+     "title": "The sky",
+     "at": {
+      "place": "sky"
+     },
+     "cam": {
+      "yaw": 1.1,
+      "pitch": 0.24,
+      "zoom": 0.62
+     },
+     "what": "The nebulas, large galaxies and Milky Way are painted, and the stars are drawn live.",
+     "why": "The painted sky first had about 117,000 stars, which read as noise. I kept about 16,000.",
+     "points": [
+      "Every view shows at least one painted piece",
+      "Six large stars with spikes, placed by hand",
+      "Painted from reference photos with Python scripts"
+     ],
+     "tech": [
+      "Stars are drawn by the shader, because painted ones turn blurry when the picture is enlarged.",
+      "Each star has a fixed number, so lowering the count didn't move the ones that were left.",
+      "An older sky made only from shader code shows while the pictures load, so it's never black."
+     ]
+    },
+    {
+     "id": "worlds",
+     "title": "Six kinds of planets",
+     "at": {
+      "system": "s3"
+     },
+     "cam": {
+      "yaw": 0.4,
+      "pitch": 0.5,
+      "zoom": 0.8
+     },
+     "what": "The surface of a planet says what kind of project it is.",
+     "why": "Once you know the six kinds, you can read a system without opening anything.",
+     "points": [
+      "Crystal: something you open and use",
+      "Ice: quiet background tools",
+      "Rocky: network parts",
+      "Lava: heavy computing",
+      "Ocean: stored data",
+      "Gas giant: a big hub"
+     ],
+     "tech": [
+      "The shader builds each surface from one fixed number, so it looks the same on every visit.",
+      "Status shows through motion, light and props, so the surface only ever says one thing.",
+      "Unfinished projects are drawn as blueprints, and the real surface grows in as they progress."
+     ]
+    },
+    {
+     "id": "growth",
+     "title": "How planets grow",
+     "at": {
+      "system": "s5"
+     },
+     "cam": {
+      "yaw": 0.6,
+      "pitch": 0.62,
+      "zoom": 0.95
+     },
+     "what": "A planet gets bigger as its project gets more code and more commits.",
+     "why": "Size comes from the work itself, so a big planet always means a lot in the project.",
+     "points": [
+      "Starts from the repo's size and grows with commits",
+      "Never bigger than half its star",
+      "The order is black hole, star, planet, moon"
+     ],
+     "tech": [
+      "Size follows a log scale, because one large repo would dwarf everything else.",
+      "When a planet grows, the lanes outside it shift outward, so nothing overlaps.",
+      "Tiny, far planets are drawn up to 2.2 times larger, so they don't vanish."
+     ]
+    },
+    {
+     "id": "orbits",
+     "title": "Tilted orbits",
+     "at": {
+      "system": "s4"
+     },
+     "cam": {
+      "yaw": 0.8,
+      "pitch": 0.3,
+      "zoom": 0.95
+     },
+     "what": "Planet orbits lean 5 to 10 degrees, moons 15 to 25, and whole systems 3 to 7.",
+     "why": "Flat orbits looked like a diagram, and a small lean gives the map depth.",
+     "points": [
+      "The leans are small, so orbits never cross",
+      "They're the same on every visit",
+      "Faint lines show each path"
+     ],
+     "tech": [
+      "Each lean is calculated from the planet's own id, so it doesn't have to be saved.",
+      "A lane is as wide as the planet with its moons and asteroids, which keeps neighbours apart.",
+      "Large orbit lines showed corners up close, so they went from 256 points to 1,024."
+     ]
+    },
+    {
+     "id": "hole",
+     "title": "The black holes",
+     "at": {
+      "machine": "nox"
+     },
+     "cam": {
+      "yaw": 0.6,
+      "pitch": 0.22,
+      "zoom": 0.7
+     },
+     "what": "Each black hole is one flat square, and the shader works out what you see in every pixel.",
+     "why": "A painted picture would look the same from every side. This one changes as you move.",
+     "points": [
+      "Only the core is solid",
+      "The disc is a thick cloud, lit from above",
+      "Nova and Nox share one shader"
+     ],
+     "tech": [
+      "Each pixel follows a ray that bends at every step, until it falls in or leaves.",
+      "I went from 24 steps to 12, with short ones near the core. Close-ups cost about a quarter less.",
+      "The disc's middle turned faster and wound into ripples, so each layer now turns as one piece."
+     ]
+    },
+    {
+     "id": "lens",
+     "title": "Bending light",
+     "at": {
+      "machine": "nova"
+     },
+     "cam": {
+      "yaw": 1.6,
+      "pitch": 0.2,
+      "zoom": 1.35
+     },
+     "what": "Stars, planets, moons and orbit lines bend near a black hole or the wormhole.",
+     "why": "Warping a copy of the whole screen costs memory, so I bend the shapes themselves.",
+     "points": [
+      "Press G on a computer to switch it off",
+      "Switches itself off on slow phones"
+     ],
+     "tech": [
+      "Each point of a shape moves to where the lens would show it, so there's no extra pass.",
+      "There's no direct formula for that spot, so four rounds of Newton's method find it.",
+      "At first orbit lines stayed straight, so the same code now runs in Three.js's own materials too."
+     ]
+    },
+    {
+     "id": "ships",
+     "title": "Ship routes and failed messages",
+     "at": {
+      "planet": "p16"
+     },
+     "cam": {
+      "yaw": 0.8,
+      "pitch": 0.55,
+      "zoom": 2.2
+     },
+     "what": "Every ship is a message from one app to another.",
+     "why": "I wanted to see my apps talking, and to notice a failure without opening a log.",
+     "points": [
+      "A failed ship turns red and breaks into sparks",
+      "Ships leaving the house enter the wormhole",
+      "The ships on this page are replays"
+     ],
+     "tech": [
+      "An app sends one short message and carries on, so it works the same when Zenith is off.",
+      "A follow-up ship used to leave too early, so it now waits until the first one has landed.",
+      "A page that wakes up skips messages older than two minutes, so it doesn't replay a whole night."
+     ],
+     "ships": true
+    },
+    {
+     "id": "camera",
+     "title": "How the camera moves",
+     "at": {
+      "planet": "p19"
+     },
+     "cam": {
+      "yaw": 1.0,
+      "pitch": 0.42,
+      "zoom": 1.3
+     },
+     "what": "Drag to turn, scroll to zoom, and click something to fly there.",
+     "why": "The camera circles a point and never rolls, so the map can't end up upside down.",
+     "points": [
+      "The same camera as my own version",
+      "Rides along when you follow a planet"
+     ],
+     "tech": [
+      "Your input moves a goal, and the camera eases toward that goal on every frame.",
+      "Following a planet used to shake, so planets now move first and the camera moves with them.",
+      "When a panel opens, the view shifts so your planet sits in the middle of the free space."
+     ]
+    },
+    {
+     "id": "phone",
+     "title": "The phone version",
+     "at": {
+      "place": "sky"
+     },
+     "cam": {
+      "yaw": 0.2,
+      "pitch": 0.7,
+      "zoom": 0.9
+     },
+     "what": "Phones get a list, the map, and a sheet that slides up from the bottom.",
+     "why": "I wanted a clean, easy way to check on my projects from my phone.",
+     "points": [
+      "One finger turns, two fingers move and zoom",
+      "A tap flies to a planet",
+      "My own phone version can only read"
+     ],
+     "tech": [
+      "Small planets were hard to hit, so a tap counts anything within 28 pixels.",
+      "A fingertip moves a little while it taps, so a drag only starts after 10 pixels.",
+      "If frames stay slow, the resolution drops a step, and goes back up after 20 smooth seconds."
+     ]
+    },
+    {
+     "id": "budget",
+     "title": "Performance on your device",
+     "at": {
+      "place": "sky"
+     },
+     "cam": {
+      "yaw": 0.5,
+      "pitch": 0.8,
+      "zoom": 0.8
+     },
+     "what": "These numbers are measured on your device right now.",
+     "why": "Zenith stays open beside Unreal and Blender, so it has to leave them most of the graphics card.",
+     "points": [
+      "No extra full-screen buffers",
+      "At most 144 frames a second",
+      "The graphics card's time only shows in some browsers"
+     ],
+     "tech": [
+      "On a computer the resolution is fixed, because changing it while running causes a stutter.",
+      "I tried 30 frames a second when the view was still, but menus felt jerky, so I took it out.",
+      "Asteroids are drawn in batches, one per rock shape, so hundreds take only a few draws."
+     ],
+     "perf": true
+    },
+    {
+     "id": "panels",
+     "title": "Smooth panels",
+     "at": {
+      "planet": "p19"
+     },
+     "cam": {
+      "yaw": 1.35,
+      "pitch": 0.5,
+      "zoom": 1.5
+     },
+     "what": "When a panel updates, only the parts that changed move.",
+     "why": "A panel that redraws from scratch loses your place and anything half typed.",
+     "points": [
+      "Frosted glass when the map stays in view",
+      "Solid when a panel covers the map",
+      "No easing if your system asks for less motion"
+     ],
+     "tech": [
+      "New content is compared with the old, so scroll position and open groups stay as they were.",
+      "Groups could swap places by mistake, so each one now has a name and only matches itself.",
+      "Name tags are drawn in the 3D scene, because the glass blur flickered over normal page elements."
+     ]
+    },
+    {
+     "id": "dropped",
+     "title": "Things I tried and dropped",
+     "at": {
+      "place": "sky"
+     },
+     "cam": {
+      "yaw": -0.4,
+      "pitch": 0.45,
+      "zoom": 0.75
+     },
+     "what": "These were built or mocked up, and then taken out.",
+     "why": "I try most ideas in a separate mockup first, so I can see them in place.",
+     "points": [
+      "Visitor ship: dropped so this page moves exactly like my own map",
+      "Flat star flares: they didn't feel part of the star, so flares are now 3D loops",
+      "Warm wormhole: it looked detached from the blue rings around it",
+      "Round space station: it read as another planet, so it got solar wings"
+     ]
+    }
+   ]
+  }
+ },
+ "clips": [
+  {
+   "id": "open",
+   "label": "Open a planet and its files",
+   "src": ""
+  },
+  {
+   "id": "edit",
+   "label": "Edit and save a file",
+   "src": ""
+  },
+  {
+   "id": "commit",
+   "label": "Commit and push",
+   "src": ""
+  },
+  {
+   "id": "publish",
+   "label": "Publish the public copy",
+   "src": ""
+  },
+  {
+   "id": "claude",
+   "label": "Keep or undo Claude's edits",
+   "src": ""
+  }
+ ]
+}
