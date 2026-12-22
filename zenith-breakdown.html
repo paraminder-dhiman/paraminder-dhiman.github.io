@@ -1442,15 +1442,9 @@ export const GRACE = 2.2;    <span class="c">// seconds to wait for a message re
 
     <h3 class="sub">How it works</h3>
 
-    <p class="sub-text"><b>One source, two builds.</b> The public build swaps the parts that talk to the server for small stand-ins, and it stops if any editor, git, settings, server or phone app code gets in:</p>
-
-    <pre class="formula"><span class="c">// anything here would mean code that talks to the server got in: stop the build instead</span>
-const never = [/\/src\/(api|store|desktop|main)\.ts$/, /\/src\/phone\//, /monaco/,
-  /\/src\/ui\/(panel|dataview|files|git|edits|review)\.ts$/ <span class="c">/* … */</span>];
-load(id) { if (never.some((x) =&gt; x.test(p))) this.error(`${p} must never be in the public map`); }</pre>
+    <p class="sub-text"><b>One source, two builds.</b> The public build swaps the parts that talk to the server for small stand-ins.</p>
 
     <ul class="points">
-      <li><b>An allowed list.</b> The map data is copied field by field from a list of allowed fields, so a new field stays out until I add it. Anonymous systems become "Private system", and anonymous planets lose their names and links.</li>
       <li><b>Words that name a hidden thing drop out by themselves.</b> Any tour or card line that names a planet that isn't Public is left out.</li>
       <li><b>File names never leave my server.</b> The page only gets how many files of each kind a planet has, and makes up moons to match.</li>
       <li><b>A safety scan.</b> Before anything is written, every file of the page is read for addresses, folder paths, network shares, home network names, tokens and keys, private settings, private links, source maps, calls to Zenith's own server, and the name of anything that isn't Public. One match stops the build and says where it is.</li>
