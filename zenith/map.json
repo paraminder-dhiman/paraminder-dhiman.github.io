@@ -938,13 +938,13 @@
    "files": {
     "moon": 24,
     "satellite": 1,
-    "asteroid": 163
+    "asteroid": 201
    },
    "git": {
-    "commits": 54,
-    "recent": 54
+    "commits": 56,
+    "recent": 56
    },
-   "repo_kb": 27098,
+   "repo_kb": 40745,
    "name": "Portfolio",
    "emblem": "Portfolio",
    "moons": {
@@ -1989,17 +1989,17 @@
   {
    "id": "commit",
    "label": "Commit and push",
-   "src": ""
+   "src": "clips/commit.mp4"
   },
   {
    "id": "publish",
    "label": "Publish the public copy",
-   "src": ""
+   "src": "clips/publish.mp4"
   },
   {
    "id": "claude",
    "label": "Keep or undo Claude's edits",
-   "src": ""
+   "src": "clips/claude.mp4"
   }
  ]
 }
