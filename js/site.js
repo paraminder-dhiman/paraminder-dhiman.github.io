@@ -844,6 +844,54 @@
     try { content.focus({ preventScroll: true }); } catch (e) {}
   }
 
+  // ----- Back to top.
+  // A small arrow button in the bottom right corner of the content, on every page that scrolls. It appears
+  // after about one screen of reading (sooner on short pages) and steps aside for a video's controls.
+  // On larger screens the content area scrolls, on phones the whole page does, so it looks up which one it is.
+  if (content) {
+    var toTop = el("button", "to-top");
+    toTop.type = "button";
+    toTop.title = "Back to top";
+    toTop.setAttribute("aria-label", "Back to top");
+    toTop.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5V4M4.8 9.2L10 4l5.2 5.2"/></svg>';
+    content.parentNode.insertBefore(toTop, content.nextSibling);
+
+    var players = content.querySelectorAll("video[controls]");
+    var ownScroll = function () { return /auto|scroll/.test(getComputedStyle(content).overflowY); };
+    var overControls = function () {
+      var b = toTop.getBoundingClientRect();
+      return Array.prototype.some.call(players, function (v) {
+        var r = v.getBoundingClientRect();
+        return r.right > b.left && r.left < b.right && r.bottom > b.top && r.bottom - 56 < b.bottom;
+      });
+    };
+    var placeToTop = function () {
+      waiting = false;
+      var own = ownScroll();
+      var box = own ? content : document.scrollingElement || root;
+      var room = box.scrollHeight - box.clientHeight;          // how far this page can scroll
+      var enough = room > 200 && box.scrollTop > Math.min(box.clientHeight, room / 2);
+      // When the whole page scrolls, the button rides up with the end of the content, clear of the footer.
+      var lift = own ? 0 : Math.max(0, Math.round(window.innerHeight - content.getBoundingClientRect().bottom));
+      toTop.style.setProperty("--lift", lift + "px");
+      toTop.classList.toggle("is-shown", enough && !overControls());
+    };
+    var waiting = false;
+    var soon = function () { if (!waiting) { waiting = true; requestAnimationFrame(placeToTop); } };
+    content.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    window.addEventListener("load", soon);
+    soon();
+
+    toTop.addEventListener("click", function () {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // The button is about to disappear, so the focus goes back to the content and the arrow keys keep working.
+      try { content.focus({ preventScroll: true }); } catch (e) {}
+      (ownScroll() ? content : window).scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    });
+  }
+
   // ----- Video posters: click to play in place.
   // Opened from disk, YouTube refuses to play inside the page, so the link opens YouTube instead.
   var videoLinks = document.querySelectorAll("a[data-youtube]");

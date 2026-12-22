@@ -986,7 +986,81 @@ figure.clips figcaption, figure.pair figcaption { grid-column: 1 / -1; margin-to
   figure.clips, figure.pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
+/* More pieces for the long write-ups, beside the ones from Behind the Site. */
+.points { list-style: none; margin: 0 0 24px; padding: 0; max-width: var(--column); border-top: 1px solid var(--hair); }
+.points li { padding: 12px 0; border-bottom: 1px solid var(--hair); color: var(--soft); }
+.points b, .notes p b { font-weight: 500; color: var(--text); }
+.feature-text .points { margin-top: 20px; }
+.feature-text .tour { margin: 0; }
+.feature-text h3:not(:first-child) { margin-top: 22px; }
+.notes figure { margin: 18px 0; }
+.notes.versus figure { margin: 18px 0 14px; }
+.notes.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; }
+.notes.five > div:nth-child(1), .notes.five > div:nth-child(2) { grid-column: span 3; }   /* five cards: two wide, then three */
+.notes.three.five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.notes.five > div:nth-child(n+3) { grid-column: span 2; border-top: 1px solid var(--hair); margin-top: 6px; }
+.stats.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.steps.rows { gap: 18px 32px; }
+.code-result p { margin: 0 0 12px; color: var(--soft); }
+.code-result h3 { margin: 0 0 8px; font-size: 20px; font-weight: 500; line-height: 1.3; }
+.stops { counter-reset: stop; list-style: none; columns: 2; column-gap: 24px; margin: 4px 0 14px; padding: 0; font-size: 0.92em; color: var(--soft); }
+.stops li { counter-increment: stop; break-inside: avoid; padding: 3px 0 3px 28px; position: relative; }
+.stops li::before { content: counter(stop); position: absolute; left: 0; color: var(--accent); }
+.sub-text + .sub-text { margin-top: -4px; }
+.prose + .sub-text { margin-top: 16px; }
+.points + .notes { margin-top: 0; border-top: 0; }
+.notes.more { margin-top: 22px; }
+.feature.flip.wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }   /* a big picture on the left */
+.notes + .sub-text, .points + .formula, .entries + .formula { margin-top: 26px; }
+
+@media (min-width: 761px) { .code-result h3 { font-size: 18px; } .code-result.text-first .formula { order: -1; } }   /* the code sits left on a wide screen, under its text on a phone */
+@media (max-width: 760px) {
+  .notes.four, .notes.three.five, .feature.flip.wide { grid-template-columns: minmax(0, 1fr); }
+  .notes.five > div:nth-child(n) { grid-column: auto; }
+  .notes.four > div + div { border-top: 1px solid var(--hair); }
+  .stats.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats.five li:nth-child(5) { padding-left: 0; border-left: 0; }
+  .stops { columns: 1; }
+}
+
+/* ---------- Back to top ----------
+   A small glass button in the bottom right corner of the content. js/site.js adds it to every page and
+   shows it once there's something to scroll back over. It sits on the page while the whole page scrolls
+   (phones, very short windows), and in the corner of the content panel in the fixed frame. */
+.to-top {
+  position: fixed;
+  z-index: 5;                                  /* over the content, under the phone header and menu */
+  right: calc(var(--edge) + 8px);
+  bottom: calc(var(--edge) + 8px + var(--lift, 0px));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  background: var(--menu-glass);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  color: var(--soft);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;                          /* also keeps it out of the Tab order */
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s, color 0.15s ease, border-color 0.15s ease;
+}
+.to-top.is-shown { opacity: 1; visibility: visible; transition-delay: 0s; }
+.to-top:focus-visible { color: var(--accent); border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.to-top:active { color: var(--accent); border-color: var(--accent); }
+@media (hover: hover) { .to-top:hover { color: var(--accent); border-color: var(--accent); } }
+html.menu-open .to-top { visibility: hidden; }
+@media (min-width: 761px) and (min-height: 560px) {
+  .sheet { position: relative; }
+  .to-top { position: absolute; grid-area: 2 / 2 / 3 / 3; right: 18px; bottom: 16px; width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
 /* Less transparency asked for · the phone header and menu go solid too. */
 @media (prefers-reduced-transparency: reduce) {
-  .masthead, html.menu-open .rail, .menu-head { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .masthead, html.menu-open .rail, .menu-head, .to-top { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
