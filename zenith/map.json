@@ -941,8 +941,8 @@
     "asteroid": 163
    },
    "git": {
-    "commits": 53,
-    "recent": 53
+    "commits": 54,
+    "recent": 54
    },
    "repo_kb": 27098,
    "name": "Portfolio",
@@ -1979,12 +1979,12 @@
   {
    "id": "open",
    "label": "Open a planet and its files",
-   "src": ""
+   "src": "clips/open.mp4"
   },
   {
    "id": "edit",
    "label": "Edit and save a file",
-   "src": ""
+   "src": "clips/edit.mp4"
   },
   {
    "id": "commit",
