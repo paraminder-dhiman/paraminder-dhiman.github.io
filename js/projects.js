@@ -48,7 +48,7 @@ const PROJECTS = [
     group: "tech-art",
     scale: 3,
     year: 2026,
-    pin: 1,
+    pin: 2,
     status: "live",
   },
   {
@@ -60,7 +60,7 @@ const PROJECTS = [
     group: "tech-art",
     scale: 3,
     year: 2023,
-    pin: 2,
+    pin: 3,
     status: "live",
   },
   {
@@ -72,7 +72,7 @@ const PROJECTS = [
     group: "tech-art",
     scale: 3,
     year: 2026,
-    pin: 3,
+    pin: 1,
     status: "live",
   },
   {
