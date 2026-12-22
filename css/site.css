@@ -957,6 +957,35 @@ main figure img, main figure video,
 .compare-slider img, .line-demo img, .tile-pair img, .video-link img { outline: none; }   /* these frame themselves */
 .figure-grid { gap: 0 24px; }   /* room for the frames side by side */
 
+/* ---------- Long technical write-ups ----------
+   Used on the Zenith pages: lists inside text, a list of contents, tables, and figures that hold several clips or pictures. */
+.prose ul, .entries dd ul, .entries dd ol { margin: 0 0 16px; padding-left: 20px; }
+.entries dd ul, .entries dd ol { margin: 4px 0; }
+.entries dd li + li { margin-top: 6px; }
+.entries + .prose, .table + .prose { margin-top: 26px; }
+.contents { columns: 3; column-gap: 32px; max-width: var(--column); margin: 16px 0 0; padding: 0; }
+.contents li { break-inside: avoid; margin-left: 28px; padding: 3px 0 3px 4px; }
+.contents li::marker { color: var(--muted); }
+main h2[id] { scroll-margin-top: 20px; }
+
+.table { max-width: var(--column); margin: 20px 0 28px; overflow-x: auto; }
+.table table { width: 100%; min-width: 640px; border-collapse: collapse; border-top: 1px solid var(--hair); }
+.table th, .table td { padding: 11px 28px 11px 0; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+.table th { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.table td { color: var(--soft); }
+.table td:first-child { color: var(--text); }
+
+figure.clips, figure.pair { display: grid; gap: 14px 24px; align-items: start; max-width: var(--column); }
+figure.clips { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+figure.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+figure.clips figcaption, figure.pair figcaption { grid-column: 1 / -1; margin-top: 0; }
+
+@media (max-width: 760px) {
+  .contents { columns: 1; }
+  main h2[id] { scroll-margin-top: 96px; }   /* clear of the header, which stays at the top */
+  figure.clips, figure.pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
 /* Less transparency asked for · the phone header and menu go solid too. */
 @media (prefers-reduced-transparency: reduce) {
   .masthead, html.menu-open .rail, .menu-head { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }

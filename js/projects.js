@@ -64,6 +64,18 @@ const PROJECTS = [
     status: "live",
   },
   {
+    id: "zenith",
+    title: "Zenith",
+    tile: "Zenith",
+    image: "zenith.jpg",
+    meta: "Web app · Three.js, TypeScript, GLSL · 2026",
+    group: "tech-art",
+    scale: 3,
+    year: 2026,
+    pin: 3,
+    status: "live",
+  },
+  {
     id: "stylized-toon-shader",
     title: "Stylized Toon Shader",
     tile: "Toon Shader · UE",
@@ -72,7 +84,7 @@ const PROJECTS = [
     group: "tech-art",
     scale: 3,
     year: 2026,
-    pin: 3,
+    pin: 4,
     status: "live",
   },
   {

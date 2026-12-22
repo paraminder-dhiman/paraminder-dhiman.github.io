@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenith · tech breakdown · Paraminder Dhiman</title>
+  <meta name="description" content="How every part of Zenith's art and tech was decided and made, up to the public map that went live on December 22, 2026.">
+  <!-- Link previews: the card shown when this page is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paraminder Dhiman">
+  <meta property="og:title" content="Zenith · tech breakdown · Paraminder Dhiman">
+  <meta property="og:description" content="How every part of Zenith's art and tech was decided and made, up to the public map that went live on December 22, 2026.">
+  <meta property="og:url" content="https://paraminder-dhiman.github.io/zenith-breakdown.html">
+  <meta property="og:image" content="https://paraminder-dhiman.github.io/images/og/zenith.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zenith: the whole map from far out">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* Light or dark, set before the page draws so it never flashes the wrong colours.
+       A choice made with the switch wins; otherwise follow the device; otherwise dark. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="zenith">
+
+<div class="sheet">
+
+  <header class="masthead">
+    <a href="index.html">
+      <span class="name">Paraminder Dhiman</span>
+      <span class="role">Technical artist</span>
+    </a>
+  </header>
+
+  <div class="pagehead">
+    <h1>Zenith · tech breakdown</h1>
+    <p class="meta">December 22, 2026 · Paraminder Dhiman</p>
+  </div>
+
+  <nav class="rail" aria-label="Pages">
+    <ul class="tiles" id="tiles"></ul>
+    <noscript><p><a href="index.html">About</a></p></noscript>
+  </nav>
+
+  <main>
+    <div class="prose">
+      <p><a href="zenith.html">Back to the Zenith page</a> · <a href="https://paraminder-dhiman.github.io/zenith/" target="_blank" rel="noopener">Open the public map</a></p>
+      <p class="lead">How every part of Zenith's art and tech was decided and made, up to the public map that went live on December 22, 2026.</p>
+      <p>Zenith is a live 3D star map of everything I build. Every project and app is a planet, its files circle it, and the machines they run on are black holes. I open it every day on my desk and my phone, and a read-only copy now lives on my portfolio at <a href="https://paraminder-dhiman.github.io/zenith/" target="_blank" rel="noopener">paraminder-dhiman.github.io/zenith</a>.</p>
+      <p>This write-up goes through every part of the art and the tech. Each part answers four things:</p>
+      <ul>
+        <li><b>What</b> it is</li>
+        <li><b>Why</b> it was chosen</li>
+        <li><b>How it was decided</b> · what was tried, compared or dropped</li>
+        <li><b>How it works</b> · the method, with code where the code explains it best</li>
+      </ul>
+      <p>Built with AI assistance. I set the direction, designed and approved every look and decision, and tested every build on my own machines.</p>
+      <p><b>How to read it.</b> Each section stands on its own, so skip to what interests you. Every picture and clip says where it comes from: a capture of Zenith or the public map, or a render made offline by Zenith's own code, with staged scenes marked (section 29 lists them all). Pictures marked "made for this write-up" are before and after pictures from Zenith's shader code. Nothing in here is a made-up screenshot.</p>
+    </div>
+
+    <h2>Contents</h2>
+    <ol class="contents">
+      <li><a href="#s1">The idea</a></li>
+      <li><a href="#s2">How it was built</a></li>
+      <li><a href="#s3">Architecture</a></li>
+      <li><a href="#s4">The painted look</a></li>
+      <li><a href="#s5">Ink outlines</a></li>
+      <li><a href="#s6">The sky</a></li>
+      <li><a href="#s7">Stars</a></li>
+      <li><a href="#s8">Planet surfaces and the six kinds</a></li>
+      <li><a href="#s9">Status looks</a></li>
+      <li><a href="#s10">How planets grow</a></li>
+      <li><a href="#s11">Orbits, lanes and tilt</a></li>
+      <li><a href="#s12">The black holes</a></li>
+      <li><a href="#s13">Bending light</a></li>
+      <li><a href="#s14">The wormhole</a></li>
+      <li><a href="#s15">Stations, ships and docks</a></li>
+      <li><a href="#s16">The camera</a></li>
+      <li><a href="#s17">Interface design</a></li>
+      <li><a href="#s18">Smooth panels</a></li>
+      <li><a href="#s19">The phone version</a></li>
+      <li><a href="#s20">Scanning projects and files</a></li>
+      <li><a href="#s21">Working from the map</a></li>
+      <li><a href="#s22">Working with an AI partner</a></li>
+      <li><a href="#s23">Watching apps</a></li>
+      <li><a href="#s24">Ships as messages</a></li>
+      <li><a href="#s25">The public map</a></li>
+      <li><a href="#s26">The two tours</a></li>
+      <li><a href="#s27">Performance budget</a></li>
+      <li><a href="#s28">Tried and dropped</a></li>
+      <li><a href="#s29">Media</a></li>
+    </ol>
+
+    <h2 id="s1">1 · The idea</h2>
+    <p class="pull">A map of my work that I actually want to open.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Systems group projects, planets are projects and apps, moons are code and docs, satellites are hand-set config files, asteroids are images, models and other binaries. Machines are black holes, the internet is a wormhole, and ships are messages between apps.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>My work sat on two computers, in many repos and a lot of open tabs. I wanted one place that shows what exists, what state each project is in, and how to get back into it.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>Every piece got one meaning and kept it. A planet's surface says what kind of project it is; its status shows through motion, light and props. Ideas turned down along the way include a pulse view, dusty planets, flying with number keys, a "recently touched" trail, and blueprint as a general style.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>Planets, systems, statuses and machines are all rows in a database, so renaming a status or adding a machine needs no code change. Six statuses are set by hand: Idea, Planning, In progress, Parked, Live and Let go. Dropping a project means deleting its planet.</dd>
+      </div>
+    </dl>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/02-whole-map.webp" alt="The whole map from far out" width="2560" height="1440">
+      <figcaption>The whole map from far out, with both black holes and names on; the wormhole is out of frame. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s2">2 · How it was built</h2>
+    <p class="pull">Plan, mock up, approve, build, test.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A loop every change went through, from the first map to the public version.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Looks are hard to judge from words. Seeing a change in place before it reaches the real app saved many rebuilds.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The first version was a tilted 2.5D map. After a 3D mockup I rebuilt the map in real 3D and kept the backend, the data and the panels. From then on every visual change started in a separate <b>mockup world</b>: one lasting page with a scene picker, one module per feature, and In review and Approved tabs.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>A mockup piece is written as the same code as the file it will go into, so an approved piece is copied straight into the app.</li>
+            <li>Before each round, the latest real shaders are copied into the mockup so it never drifts.</li>
+            <li>Every build is type-checked, its tests run, and every shader is compiled with Three.js's real shader header. That last check came from a bug where a cloud shader used a value that only the vertex stage gets, so no cloud drew at all.</li>
+            <li>Builds are versioned (semantic versions and a changelog) and shipped as one cumulative package, so I test everything at once.</li>
+            <li>The code was written to my direction, and nothing went into a build without my approval.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/03-mockup-world-poster.webp" src="zenith/media/03-mockup-world.mp4" aria-label="The mockup world page" width="1920" height="960"></video>
+      <figcaption>Clip, 10 s · the mockup world page moving between scenes, then its In review and Approved tabs. Capture; one private planet name is blurred.</figcaption>
+    </figure>
+
+    <h2 id="s3">3 · Architecture</h2>
+    <p class="pull">One container at home, one static copy for everyone else.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A Three.js and TypeScript front end, a FastAPI and SQLite back end, all in one Docker container on my home server, Nova. My workstation, Nox, is the second machine.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>One container is easy to back up, rebuild and move. SQLite needs no separate database server.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The public version had to share the scene without sharing anything private, so it became a second build of the same source instead of a separate project (section 25).</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Files on Nox can only be saved in folders I've allowed. Git runs on Nox itself, because git over a network share is slow and can damage a repo.</li>
+            <li>When Nox is off, a scan keeps the last file list, so nothing looks deleted.</li>
+            <li>The phone uses the same app with its own layout, and can only read.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 id="s4">4 · The painted look</h2>
+    <p class="pull">Light falls in hard bands, shadows are hatched with ink, and the colours look painted.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Three steps of light (shadow, middle and lit), a warm band where light turns to shadow, a cool rim in the shadow, and pencil hatching that fades out on small planets.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Zenith stays open beside Unreal and Blender on the same graphics card. Bloom and other screen effects need extra full-screen copies of the image in memory, so I left them out and put the whole look into each surface.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>My values for the look are fixed in one place: shadow 0.80, rays 0.35, glow 1.00, outline 1.00, sky 1.25. Status once changed the surface too; that was dropped so the surface only ever says one thing (section 9). Planets and moons also lost their hard highlight in 1.1.7: it read as a bright white spot on the painted surface, and crystal facets glinted with it. Ships, stations and the tugs keep theirs.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>With no effects pass at the end, every shader finishes its own colour with the same shared code: a filmic tone curve, a gentle warm and cool grade, a faint grain, a vignette and a dither. Everything draws once, straight to the screen.</li>
+            <li>Hatch lines are anchored on the surface and redrawn at a new spacing as you zoom, so they stay about 6 pixels apart on screen.</li>
+            <li>Hatching fades out on small, far planets, where the thin lines would shimmer.</li>
+            <li>Glows are painted shapes that fade to zero well before their edge, so a glow's square never shows.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <p>The shared light bands. Two smooth steps give the three bands, and their width follows the pixel size, so the edge is always about one pixel soft:</p>
+    </div>
+
+    <pre class="formula">float ndl=dot(n,L);
+float aa=fwidth(ndl)*1.5+.02;
+float s1=smoothstep(-.03-aa,-.03+aa,ndl), s2=smoothstep(.42-aa,.42+aa,ndl);
+vec3 col=mix(sh,md,s1); col=mix(col,hi,s2);           <span class="c">// shadow, middle, lit</span>
+float tb=smoothstep(-.14,-.02,ndl)*(1.-smoothstep(.02,.18,ndl));
+col+=base*vec3(1.,.46,.22)*tb*.2;                     <span class="c">// warm band at the terminator</span></pre>
+
+    <div class="prose">
+      <p>Hatching that keeps its spacing. The shader picks the two line spacings around the current pixel size and blends between them, so lines double or halve smoothly as you zoom:</p>
+    </div>
+
+    <pre class="formula">float hatch(float x,float w){
+  float fw=max(fwidth(x),1e-5); float lv=log2(fw*9.);
+  float fl=floor(lv), f=lv-fl; float s1=exp2(fl), s2=s1*2.;
+  return mix(hline(x/s1,w,fw/s1), hline(x/s2,w,fw/s2), f);
+}</pre>
+
+    <div class="prose">
+      <p>The shared finish every shader ends with:</p>
+    </div>
+
+    <pre class="formula">vec3 finish(vec3 lin){
+  vec3 s=toS(aces(lin*1.15)); float l=lum(s);
+  s=mix(s*vec3(.94,1.01,1.05), s*vec3(1.04,1.,.94), smoothstep(.25,.75,l)); <span class="c">// cool shadows, warm lights</span>
+  s+=(hs(vec3(floor(gl_FragCoord.xy/uPR),floor(uTime*24.)))-.5)*.01;       <span class="c">// faint grain</span>
+  return s*vign()+dth();                                                    <span class="c">// vignette and dither</span>
+}</pre>
+
+    <div class="prose">
+      <p>Since 1.1.7 the planet shader passes no highlight to the shared light code:</p>
+    </div>
+
+    <pre class="formula">vec3 col=shade(base,nS,V,L,0.,q,inkc)*uLight; <span class="c">// planets and moons have no hard highlight (spec 0)</span></pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/planet-shine-before-after.webp" alt="Planets before and after the hard highlight was removed" width="1600" height="494">
+      <figcaption>Mockup world renders of the planet shader, one planet of each kind, before and after the highlight was removed. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/04-planet.webp" alt="One planet up close" width="2560" height="1325">
+      <figcaption>One planet up close, lit on one side, with its ring. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s5">5 · Ink outlines</h2>
+    <p class="pull">Every planet, moon, ship and station has an ink line around it.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A dark line of even width that thins with distance.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>The lines are a large part of what makes the map look drawn.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The other common way finds edges in the finished image, which needs a full-screen copy of it. I had already ruled those out, so each shape gets its own outline instead. Every outlined shape is drawn twice, and that is the whole cost.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>The line is a second copy of the shape, turned inside out and painted dark (an inverted hull).</li>
+            <li>The copy is pushed outward in screen pixels, not world units, so the line has the same width all the way round.</li>
+            <li>Far away, a line thinner than a pixel crawled from frame to frame. It now keeps at least 1.3 pixels of shape and fades its coverage instead, using the anti-aliasing samples, and it fades out on shapes only a few pixels across.</li>
+            <li>Like every shape that moves far from the centre of the sky, outlines are placed relative to the camera. Placing them in world space rounded each corner differently from frame to frame, and the outline and its part swapped pixels where they met.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <pre class="formula">vec2 dc=(projectionMatrix*vec4(nv,0.)).xy;   <span class="c">// the normal, on screen</span>
+vec2 sd=normalize(dc*uRes);                   <span class="c">// its direction in pixels</span>
+float px=clamp(w*55./max(c.w,1.), w*.4, w)*uPR; <span class="c">// thinner with distance</span>
+float minG=1.3*uPR; vA=clamp(px/minG,0.,1.); px=max(px,minG); <span class="c">// never under 1.3 px, fade instead</span>
+c.xy+=sd*px*2./uRes*c.w;                      <span class="c">// push out in screen space</span></pre>
+
+    <h2 id="s6">6 · The sky</h2>
+    <p class="pull">The nebulas, large galaxies and Milky Way are painted; the stars are drawn live.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A painted background of four nebulas, galaxies, a Milky Way band, a Pleiades-style star cluster and a far black hole, with live stars on top and a layer of near dust.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>I wanted a sky "full of hope and brimming with life", exaggerated rather than realistic, that still sits quietly behind the planets.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>The first sky was all shader code. In 0.8.0 it was replaced by pictures painted from my own reference images.</li>
+            <li>The pieces were spread in three rings over the part of the sky the camera sees, so every view shows at least one.</li>
+            <li>The painted layers sit at 40% strength, with their brightest spots allowed up to 70%.</li>
+            <li>The stars read as noise behind the planets. I compared four settings side by side in the mockup world (Today, Calmer, Quiet, Sparse) and picked Sparse: about 117,000 stars down to about 16,000.</li>
+            <li>The big spiked stars went from about 130 random ones to 6 placed by hand, spread far apart and away from the cluster and the far hole.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>The pictures are painted offline from reference photos by small Python scripts. The star cluster is painted from a photo, with its haze in the picture and its 28 stars drawn live so they stay sharp.</li>
+            <li>Stars are drawn by the shader in layers (faint, middle, bright), because a painted star turns blurry when the picture is enlarged.</li>
+            <li>Each star has a fixed number that decides whether it stays. Lowering the count removed stars without moving the ones that were left.</li>
+            <li>A layer of near dust shifts a little as you turn, which gives the sky depth without another pass.</li>
+            <li>The pictures take about 57 MB of graphics memory, loaded once. They are the largest single thing in it.</li>
+            <li>An older sky made only from shader code shows while the pictures load, so the background is never black.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <p>The thinning, as it shipped. Each layer's density is multiplied down, and a star stays only while its own hash is under the new density:</p>
+    </div>
+
+    <pre class="formula"><span class="c">// faint dust at 9% (and 30% brightness), middle stars at 30%, bright stars at 68.5%, plus six hand-placed spiked stars</span>
+vec3 st = starL(d,420.,.026*more*.09,.3*.3,pxA,1.,0.)
+        + starL(d,170.,.034*more*.3,.7,pxA,5.,0.)
+        + starL(d, 64.,.045*.685,1.4,pxA,9.,0.)
+        + spkSt(d,pxA);</pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/stars-before-after.webp" alt="The sky before and after the star cut" width="1600" height="540">
+      <figcaption>Mockup world renders, same view, before and after the cut. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/05-wide-sky.webp" alt="The painted sky" width="2560" height="1440">
+      <figcaption>The sky with a nebula, the star cluster and a galaxy, nothing in front. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <h2 id="s7">7 · Stars</h2>
+    <p class="pull">Stars glow, breathe and throw off plasma loops, and never wash out their own planets.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Each star has a coloured body with slow bright patches and spots, 4 to 6 long tapered rays that turn and breathe, a glow, and now and then a plasma flare.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Stars are the centre of each system, so they had to feel alive without pulling attention from the planets.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>Stars read white at first. The colour was being mixed toward white before the tone curve; the fix put the picked colour in painted bands, the glow and the rays, with a small white-hot middle. That middle always faced the camera, so it read as one hard spot from every side. I compared three versions in the mockup world and picked Even for 1.1.7: no white middle, and one smooth step across the face (picture below).</li>
+            <li>A painted horizontal streak was tried behind a switch and removed.</li>
+            <li>Flares were first painted on flat squares facing the camera. They didn't feel part of the star, so they became 3D loops rising from its surface (picture below).</li>
+            <li>Rays once jumped at random. Their shapes are now worked out once from the star's id.</li>
+            <li>The glow is a flat square facing the camera. Up close, a planet crossing it was cut by a straight line or tinted. I tried fading the glow near the star, but I didn't want to lose it there. Drawing the glow behind the whole system fixed both, and the open sky round the star looks exactly as before.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Rays turn about once every 26 minutes and breathe between 65% and 100% of their length over 6 to 10 seconds.</li>
+            <li>A flare is a painted plasma tube with the star's own banded edges, hot feet and frayed strands. Each star throws one every 40 to 80 seconds, and the star hides the tube's far half.</li>
+            <li>Star size grows with its system: <code>log2(1 + planets) + 0.5 · log10(1 + files) + 0.3 · log10(1 + repo MB) + 0.3 · log10(1 + commits)</code>, kept between 3.0 and 5.2 units.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <p>The star's face since 1.1.7: the colour deepens toward the rim, with no white middle.</p>
+    </div>
+
+    <pre class="formula">float mid=smoothstep(.2,.85,ndv),rim=smoothstep(.2-aw,.2+aw,ndv);
+vec3 b=mix(sat*.45,mix(sat,uCr,.5)*.8,rim);b=mix(b,mix(sat,uCr,.6),mid);</pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/flares-flat-vs-3d.webp" alt="The flat flare and the 3D plasma loop" width="1284" height="576">
+      <figcaption>Offline renders of the star shaders at the time: the flat flare (with the dropped streak) and the 3D loop that replaced it. Both were rendered before 1.1.7, so the left one still shows the white middle. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/star-centre-before-after.webp" alt="Stars before and after the white middle was removed" width="1256" height="680">
+      <figcaption>Mockup world renders of the star shader: the white middle before 1.1.7 and the even face after. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/06-star-flare-poster.webp" src="zenith/media/06-star-flare.mp4" aria-label="A star throwing a flare" width="1920" height="1080"></video>
+      <figcaption>Clip, 8 s · a star throwing one plasma flare. Rendered offline from Zenith's own code; only the wait before the flare was shortened.</figcaption>
+    </figure>
+
+    <h2 id="s8">8 · Planet surfaces and the six kinds</h2>
+    <p class="pull">The surface says what kind of project it is.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Six kinds of world, each with its own surface and motion:
+          <ul>
+            <li><b>Crystal</b> · something you open and use</li>
+            <li><b>Ice</b> · small tools that work quietly in the background</li>
+            <li><b>Rocky</b> · the parts that connect the network</li>
+            <li><b>Lava</b> · things that do heavy computing</li>
+            <li><b>Ocean</b> · where data is stored</li>
+            <li><b>Gas giant</b> · a big hub</li>
+            <li>Rings only go on planets that other apps route through.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Once you know the six kinds, you can read a system without opening anything.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The scheme was agreed on December 16, and every planet was set by hand in an app-by-app pass. Colours came later: each kind got more palettes, including two green and orange gas giants after <i>Project Hail Mary</i>.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Surfaces are made by the shader from one fixed number per planet, so they need no textures and look the same on every visit.</li>
+            <li>There are 40 colour palettes across the six kinds. A planet keeps its colours until I reroll them.</li>
+            <li>Every surface moves slowly: gas bands flow and a storm winds into them, lava creeps and glows, oceans have tides, ice has cracks and a faint aurora, crystals show inner layers that slide as you move, rocky planets get thin clouds.</li>
+            <li>Fine detail fades out on small, far planets, where it would shimmer. A helper measures how many pixels a detail covers and fades it below about 4.</li>
+            <li>Planets turn at half their first speed; the calmer spin was one of the first look changes.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="prose">
+      <p>The gas giant storm is made of the bands themselves: the band coordinates are wound round the storm's centre, so the same colours and edge waves spiral into it, like the Great Red Spot dragging its bands.</p>
+    </div>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/planet-palettes.webp" alt="The planet colour palettes" width="1600" height="1033">
+      <figcaption>Every planet palette, rendered from the planet shader before 1.1.7, so the planets still show the highlight that was later removed. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/07-one-system.webp" alt="One system with several kinds of planet" width="2560" height="1440">
+      <figcaption>One system with several kinds of planet round its star. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s9">9 · Status looks</h2>
+    <p class="pull">A project's state shows through motion, light and props, never through its surface.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>
+          <ul>
+            <li><b>Idea</b> · a soft dust cloud instead of a planet. Moved into a system, it orbits that star and stays an idea.</li>
+            <li><b>Planning</b> · a clean blueprint: flat blueprint blue, a sphere grid, contour lines and a pale rim, under a survey grid, orbits being sketched in, and gold survey buoys.</li>
+            <li><b>In progress</b> · still a blueprint, with the real surface growing out from a few build sites. A thin amber seam runs where built meets unbuilt, small tugs weld along it up close with steady sparks, and an amber arc shows progress. Its name tag reads "Being built · 40%", with the Built percent.</li>
+            <li><b>Parked</b> · stops turning, dims to 40%, and its moons slow down.</li>
+            <li><b>Live</b> · a quiet blue glow.</li>
+            <li><b>Let go</b> · grey, a little smaller, on a far orbit.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>If the surface changed with status, it couldn't also say what kind of project it is. Keeping them apart means a planet always says two separate things.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>Every status was mocked up in the mockup world and compared side by side. Let go was the first one approved. Parked was tried at several dim levels and settled at 40%. Planning and In progress went through two rounds before the blueprint idea; blueprint is the one exception to "the look never changes with status", because an unfinished project really isn't built yet. After the public map went live, some visitors read the welding beams fired from orbit as an attack. I mocked up three fixes: tugs that work up close, plates set down with scaffold along the front, and a "Being built" name tag. The up-close tugs and the tag went into 1.1.7; plates and scaffold were dropped.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>In progress planets have a <b>Built</b> slider from 0 to 100%. A planet starts at 5% when it enters In progress, and fills to 100% over a few seconds when it goes Live.</li>
+            <li>The built share is worked out on the CPU so the area of real surface matches the slider, and the shader reveals it from 12 build sites. Three tugs work the seam. Each hovers at arm's length over the edge of the built part, welds a short stretch for 4 to 6.5 seconds, then lifts off and hops to the next, keeping at least half a radian from the others.</li>
+            <li>The idea cloud writes its own depth and has a solid core, so a star behind it can't show through as a ghost outline.</li>
+            <li>The same blueprint look powers <b>Blueprint photos</b>: in photo mode one switch draws every planet, ring, station, ship, star and black hole as a blueprint, and the sky as a star chart.</li>
+            <li>The name tag says what is going on, in Zenith and on the public map; lists, filters and the side panel still say In progress.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <pre class="formula">const st = v.look !== 'progress' ? v.status.name : p.anonymous ? 'Being built' : `Being built · ${Math.round(p.built ?? 5)}%`;</pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/08-being-built.webp" alt="An In progress planet" width="2560" height="1440">
+      <figcaption>An In progress planet: blueprint, the amber seam, a tug welding up close and the Being built tag. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/09-blueprint-system.webp" alt="A Blueprint photo" width="2560" height="1440">
+      <figcaption>A Blueprint photo of a system, with the star chart sky. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <h2 id="s10">10 · How planets grow</h2>
+    <p class="pull">A planet gets bigger as its project gets more code and more commits.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Size comes from the repo's size and its commit count. There's no size slider.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>A big planet should always mean there's a lot in the project.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>On a linear scale one large repo dwarfed everything else, so size follows a log scale: going from 10 to 100 commits adds about as much as going from 100 to 1,000. The order is fixed: black hole, then star, then planet, then moon. A planet is never bigger than half its star.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>The base radius comes from the repo size: about 0.39 units for 10 KB, 0.81 for 1 MB and 1.09 for 100 MB, kept between 0.45 and 1.3. A planet without a repo gets a fixed size.</li>
+            <li>Commits then add to it, capped at half the star:</li>
+          </ul>
+    <pre class="formula">export const PLANET_GIT = 0.22;
+<span class="c">// radius = base + 0.22 · log10(1 + commits), never past half its star</span>
+return Math.max(base, Math.min(base + PLANET_GIT * Math.log10(1 + n), starR * PLANET_STAR_CAP));</pre>
+          <ul>
+            <li>When a planet grows, its moons move out with it and the lanes outside it shift outward; lanes closer in don't move.</li>
+            <li>Small planets would vanish from far away, so they are drawn up to 2.2 times larger when they get tiny on screen.</li>
+            <li>Commits are counted on the server during a scan, never while the map is drawing.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 id="s11">11 · Orbits, lanes and tilt</h2>
+    <p class="pull">Nothing overlaps, nothing is flat, and nothing has to be saved.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Planet orbits lean 5 to 10°, moons 15 to 25°, whole systems 3 to 7°. Each system has its own lane round its black hole and takes 70 to 110 minutes to go round.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Flat orbits looked like a diagram. A small lean gives the map depth.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>Systems were first placed by hand. When machines became black holes, each hole took the average spot of its systems and every system got a lane of its own. Large orbit lines showed corners up close, so they went from 256 points to 1,024; the lanes round the holes went from 160 to 1,024 too, which also lets them curve smoothly where light bends.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Each lean is calculated from the planet's or system's own id, so it looks random but is the same on every visit and is never stored.</li>
+            <li>A lane is as wide as its planet with all its moons and its belt, so neighbours never touch. Moons always stay clear of a planet's rings.</li>
+            <li>A system's position comes from the clock, so every screen shows the same sky at the same moment.</li>
+            <li>Leaning a system's lane makes it less than 1% narrower seen from above, so systems still keep their distance.</li>
+            <li>The two black holes lean too: Nova's disc about 11° one way, Nox's about 14° the other, with a small fixed nudge from each machine's id.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/10-edge-on.webp" alt="A system seen nearly edge on" width="2560" height="1440">
+      <figcaption>A system from the camera's lowest angle, so the different leans of the orbits show. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <h2 id="s12">12 · The black holes</h2>
+    <p class="pull">Each machine is a black hole, and the shader works out what you see for every pixel.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Nova (orange and pale yellow) and Nox (painted purples). Only the core is solid; the gap round it shows bent sky. The disc is a thick cloud of dust and gas, lit from above and darker underneath, with a thin ring at the shadow's edge.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>A painted picture would look the same from every side. Following the light means the arch over the top changes as you move round it.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The black hole took more rounds than anything else in Zenith, over one long evening and night on December 12 and 13:
+          <ol>
+            <li>A flat ink eclipse for Nova and a painted vortex for Nox.</li>
+            <li>A faked "Gargantua" look: one disc always shown at a shallow angle, its far half drawn over the top and a thin arc under the core.</li>
+            <li>One camera-facing square with a simple point lens per pixel.</li>
+            <li>Real bent rays through the disc at its true tilt, so the arch changes as the camera orbits.</li>
+            <li>A thick, smooth cloud disc with soft fades at both edges, a bigger diameter, and sky showing in the gap.</li>
+            <li>An edge-on fix, after which I called the look final; later work only made it cheaper and cleaner.</li>
+          </ol>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>The hole is one flat square that always faces you. For each pixel a ray is followed toward the hole and bent a little at every step, until it falls in or leaves. What it passes through on the way is the disc.</li>
+            <li>Steps are short near the core, where light bends most, and longer further out. I compared 24 steps with 12 in the mockup world and picked "12 · smoothed": 12 longer steps, with the 24-step length kept close to the core so the ring's inner edge stays soft. A close-up costs about a quarter less, and the rings come out a little wider and softer.</li>
+            <li>The disc's paint was first read at every step, which made it jitter as the camera moved. It's now read once each time a ray crosses the disc's middle plane.</li>
+            <li>Edge on, one ray could stay inside the disc layer from the near side past the core to the far side and get painted at one spot. The pass now ends at the second crossing, with up to 8 sub-steps at grazing angles.</li>
+            <li>The middle of the disc's clouds turned faster than the outside. After about an hour the pattern had wound so tight it showed as ripples. Each layer now turns as one piece, with the angles worked out on the CPU.</li>
+            <li>The noise in the disc is baked once at load into a 64 × 64 × 64 half-float 3D texture (1 MB, about 40 ms). Before, it was worked out for every pixel; drawing a hole got 15 to 25% faster in my tests.</li>
+            <li>A depth-only disc the size of the core hides systems behind the hole without painting over the sky in the gap.</li>
+            <li>A star or planet behind any hole draws before that hole's disc, so the disc dust covers it, glow included.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <pre class="formula"><span class="c">// 0.9.5 · 12 steps once the hole is big on screen, 10 when it's small; the 24-step length stays near the core</span>
+float n = mix(STEPS_MIN, STEPS_CLOSE, det), sc = STEPS_MAX / n;</pre>
+
+    <pre class="formula"><span class="c">// each layer of the disc turns as one piece (fixes the ripples that built up over an hour)</span>
+SPIN.uSp0.value.set(wrap(-t * 0.035), wrap(-t * 0.06), wrap(-t * 0.085), wrap(-t * 0.11));</pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/black-hole-first-vs-final.webp" alt="The first flat black hole bands and the final bent rays" width="1600" height="594">
+      <figcaption>Offline renders of the shader at the time: the first flat bands against the final bent rays. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/hole-steps-24-12-smoothed.webp" alt="A black hole close-up at three step counts" width="1600" height="355">
+      <figcaption>Mockup world renders of the same close-up at 24 steps, 12 steps and "12 · smoothed". Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/disc-ripples-before-after.webp" alt="The disc before and after the ripple fix" width="1324" height="746">
+      <figcaption>Offline renders of the disc after hours open, before and after the fix. Made for this write-up.</figcaption>
+    </figure>
+
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/11-nova-orbit-poster.webp" src="zenith/media/11-nova-orbit.mp4" aria-label="The camera circling Nova" width="1920" height="1080"></video>
+      <figcaption>Clip, 10 s · the camera circling Nova close up, the arch moving over the top. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s13">13 · Bending light</h2>
+    <p class="pull">Stars, planets, moons and orbit lines bend as they pass near a black hole or the wormhole.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Gravitational lensing for everything in the scene, not only the sky.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>The usual way copies the whole screen and warps the copy, which costs memory I didn't want to use. So the shapes themselves bend.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>Lensing started in the sky shader only. Then planets, stations and ships bent too. At first only Zenith's own materials bent, so a planet curved round a hole while its orbit line stayed straight; the same code is now added to Three.js's built-in materials too, so glows, trails, sparks and every line bend together. In Zenith it's a switch, off by default and on in photo mode (G toggles it). On the public map it is always on and switches itself off on a slow phone.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Every point of a shape is moved to where its bent light would show it. This happens while the shape is being placed, in the vertex shader, so there's no extra pass.</li>
+            <li>The bend eases in by how far behind the lens a point is: nothing for a body level with the lens, the full bend once it is four radii behind. A system passing behind a hole slides round its edge.</li>
+            <li>There's no direct formula for the spot where a point appears, so the shader finds it with four rounds of Newton's method. Points far from the lens skip the work.</li>
+            <li>The sky has no shapes to move, so it bends inside its own shader. Past 12 times the lens's strength the bend moves a star by under a fifth of a pixel, so those pixels skip the maths.</li>
+            <li>The limit: only shapes bend. The finished picture behind a hole is never warped, which a full-screen copy would allow.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <pre class="formula"><span class="c">// solve th − bend(th) = b: where a point at angle b from the lens shows on screen</span>
+float th = b + fs*lDefV(b,w);
+for(int i=0;i&lt;4;i++){
+  float e=.002*w+1e-6;
+  float f0=th-fs*lDefV(th,w)-b;
+  float df=1.-fs*(lDefV(th+e,w)-lDefV(th-e,w))/(2.*e);
+  th-=f0/max(df,.05); th=max(th,0.);
+}</pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/lens-off-on.webp" alt="The same view with bending light off and on" width="1600" height="591">
+      <figcaption>Mockup world renders, the same view with bending off and on. Made for this write-up.</figcaption>
+    </figure>
+
+    <h2 id="s14">14 · The wormhole</h2>
+    <p class="pull">The internet is a wormhole at the edge of the map.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A sphere showing another sky inside, with two pale rings that pulse slowly outward. When the internet is down, the pulse turns red.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Ships that leave the house need somewhere to go, and the internet needed a place on the map.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>A first pass at the sky's edge, then an Interstellar-style sphere showing another sky.</li>
+            <li>I tried a warm, rich inside like the film. It looked detached from the cyan rings round it, so it went back to blues.</li>
+            <li>The inside first had a strong bulge in the middle with the stars swirling round one fixed point. It became one smooth fisheye from the centre to the rim.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>The inside is a fisheye map of its own sky, with a slow turn. The bend grows smoothly toward the rim:</li>
+          </ul>
+    <pre class="formula">float al = 3.14159*(.45*bb + .55*bb*bb*bb);  <span class="c">// smooth fisheye, no still point in the middle</span></pre>
+          <ul>
+            <li>Each pulse ring takes 7.5 seconds to travel out and fade.</li>
+            <li>Nova checks the internet once a minute with a real secure connection to a few well-known sites. A plain connection test was tried first, and it passed even with the internet off, because something on the home network accepts any connection. Two failed checks in a row turn the pulse red.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/breakdown/wormhole-warm-vs-blue.webp" alt="The warm wormhole that was tried and the blue one that stayed" width="1124" height="646">
+      <figcaption>Offline renders of the warm version that was tried and the blue one that stayed. Made for this write-up.</figcaption>
+    </figure>
+
+    <h2 id="s15">15 · Stations, ships and docks</h2>
+    <p class="pull">Outposts that aren't projects, and the ships that fly between everything.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>
+          <ul>
+            <li>An <b>attendance station</b> near Nova: the attendance machine Pulsar reads from.</li>
+            <li>A <b>messaging station</b> near the wormhole: a small core with gold solar wings, on its own slow orbit.</li>
+            <li>A <b>docking station</b> beside one of my private apps: a hub and spine with up to five rings of eight modules. A ring slides out of the spine when its ports are needed, up to 20 docked ships, one per person using the app. Its engine light is cyan while in use and amber while idle, and one trail runs from the mast tip to the wormhole while anyone uses it from outside home. It stays off the public map.</li>
+            <li><b>Claude's dock</b> on a tilted lane round the wormhole: a cream drum with a coral band, ten tapered coral blades, and a rear dome with radiator fins and a dish. Claude's ship is a cream teardrop courier with a dark visor band and swept coral fins.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Things that talk to my apps but aren't my projects still needed a place, without looking like planets.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>Stations docked onto the wormhole were rejected: nothing may touch it.</li>
+            <li>A round station was rejected because it read as another planet; the messaging station became a small core with solar wings.</li>
+            <li>The docking station was redesigned once in the mockup world, from a modular hub to a stack of rings sliding out of a spine, never bigger than 80% of its planet.</li>
+            <li>Claude's ship took four rounds: the pod first read like a bottle and the visor like a striped dome; the fins were messy; the dock's blade tips went from too sharp to "sausages" and settled at a taper to a third of their width with a small round cap.</li>
+            <li>Thin parts like fins went near-black on their shadow side, so props got a floor colour: a deep, readable tint of their own colour in shadow.</li>
+            <li>Ships first docked nose first. They now fly in nose first, slow down, turn round in one smooth half turn of about a second, and back in. Nothing flies backwards through space.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Stations far from the centre of the sky flickered where parts met. The cause was world-space vertex maths so far from the origin that each corner rounded differently every frame; positions are now worked out relative to the camera on the CPU, in double precision.</li>
+            <li>Stations are placed right after the planets and before the camera, so a camera following one can't shake.</li>
+            <li>Claude's dock sits where no star lights it, so it's lit from in front.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/12-ship-docking-poster.webp" src="zenith/media/12-ship-docking.mp4" aria-label="Claude's ship docking" width="1920" height="1080"></video>
+      <figcaption>Clip, 7 s · Claude's ship flies in, turns round and backs into its dock. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/13-claude-dock.webp" alt="Claude's dock" width="2560" height="1440">
+      <figcaption>Claude's dock with its ship parked. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <h2 id="s16">16 · The camera</h2>
+    <p class="pull">Drag to turn, scroll to zoom, click to fly there. The map can never end up upside down.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>An orbit camera that circles a point and never rolls, with smooth flights and a follow mode that rides along with a planet.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>The map is a place to look around, not a flight simulator. Keeping the horizon level keeps it readable.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>Following a planet used to shake. The camera moved before the planets did, so it aimed at the spot from one frame earlier, and uneven frame times made the step change size every frame. Planets now move first and the view is carried along by exactly the same amount. Flying with number keys was turned down.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Input moves a goal, and the camera eases toward the goal every frame. Distance eases on a log scale, so zooming feels the same up close and far away:</li>
+          </ul>
+    <pre class="formula">n.dist = Math.exp(Math.log(n.dist) + (Math.log(g.dist) - Math.log(n.dist)) * k);
+n.target.lerp(g.target, this.follow ? damp(7, dt) : k);</pre>
+          <ul>
+            <li>When a panel opens, the view shifts so what you're looking at sits in the middle of the free space.</li>
+            <li>Tour flights start and stop gently, turn the shorter way round, and pull back slightly before they slide, so the ground doesn't rush past.</li>
+            <li>A drag starts after 5 pixels with a mouse and 10 with a finger.</li>
+            <li>Zenith plays a short intro every time it opens. On the public map it lasts about 5 seconds, ends on Nova, and any click or key skips it.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 id="s17">17 · Interface design</h2>
+    <p class="pull">Panels look made for this map, not taken from a kit.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Two sets of panels. <b>Frosted</b> glass where the map stays in view (the planet panel, search, the git panel, photo style, the top bar, toasts, lists and the phone's sheets). <b>Solid</b> where a panel covers the map (the editor, Data and Settings, the edit review).</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Frost keeps you in the world while you work beside it. Over a full-screen editor, blur only costs and distracts.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>Three UI rounds in the mockup world compared every panel as it was against the planned version, inside the real panel markup at Zenith's window size.</li>
+            <li>I first tried the planet panel solid, then kept it frosted; the rule "frosted when the world stays in view, solid when a panel covers it" came out of that.</li>
+            <li>I compared IBM Plex Sans, the body font of my other projects, with Manrope side by side in the panels and kept Manrope. Titles stay in Unbounded.</li>
+            <li>My rule after that round: every control has one style in every panel.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>One set of tokens: the slate colours, three text shades, a blue to lilac accent, the status colours, Nova blue and Nox purple, one spacing scale (4 · 8 · 12 · 16 · 24), two corner sizes and three text sizes.</li>
+            <li>One primary button per panel, with a gradient and dark text; quiet glass outline buttons for the rest; red outline for danger.</li>
+            <li>One round tick box, one switch, one slider (the slider gradient fill was kept from the first version), one field height, one tag pill and one styled tooltip everywhere.</li>
+            <li>Text is kept short everywhere: one short line per section and a few short points, with tooltips only for minor detail.</li>
+            <li>A build tool bug once meant no panel was ever blurred: the CSS minifier kept only the Safari spelling of the blur when both were written. The stylesheet now writes it once and lets the minifier add the Safari copy.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/14-planet-panel.webp" alt="The planet panel" width="2560" height="1440">
+      <figcaption>The planet panel open over the map, frosted, with Next step and Files. Capture from Zenith.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/15-settings-window.webp" alt="The Settings window" width="1100" height="778">
+      <figcaption>The Settings window, one of the solid panels. Capture from Zenith; one private planet name behind it was removed.</figcaption>
+    </figure>
+
+    <h2 id="s18">18 · Smooth panels</h2>
+    <p class="pull">When a panel updates, only what changed moves.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Rows and groups ease in and out; scroll position, focus, open groups and half-typed fields stay as they were.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>A panel that redraws from scratch loses your place and anything half typed. I made it a rule that every redraw in Zenith, now and later, is smooth.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>The first smooth version eased everything at once and felt too quick.</li>
+            <li>Groups were matched by position, so they could swap places or show twice for a moment. Every group now has a name and only ever matches itself.</li>
+            <li>A hidden slow-motion mode (double-click the version number) plays every animation five times slower, so I could judge them frame by frame.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>The new content is compared with what's on screen, and only the differences are applied.</li>
+            <li>Groups take about 320 ms with a soft ease. Leaving groups go first, from the bottom up; new ones then open from the top down, 70 ms apart. Single rows ease in about 220 ms. A whole change takes under a second.</li>
+            <li>With reduced motion asked for by the system, nothing eases.</li>
+            <li>Name tags on the map are drawn inside the 3D scene, not as page elements. As page elements they moved underneath the frosted glass and the blur flickered.</li>
+            <li>Tags fade when a nearer planet, star, hole or the wormhole covers them, checked ten times a second.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/16-project-app-ticks-poster.webp" src="zenith/media/16-project-app-ticks.mp4" aria-label="Ticking Project and App" width="1440" height="900"></video>
+      <figcaption>Clip, 7 s · ticking Project and App on a test planet, so groups leave and arrive. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s19">19 · The phone version</h2>
+    <p class="pull">A clean way to check on my projects, not a phone copy of everything.</p>
+
+    <div class="feature phone">
+      <div class="feature-text">
+        <dl class="entries">
+          <div>
+            <dt>What</dt>
+            <dd>A list first, the map, and a sheet that slides up from the bottom. My own phone version can only read; the server refuses any change that comes from it.</dd>
+          </div>
+          <div>
+            <dt>Why</dt>
+            <dd>On a phone I want to look, not edit.</dd>
+          </div>
+          <div>
+            <dt>How it was decided</dt>
+            <dd>Small planets were hard to hit with the test made for a mouse, so touch got its own picking.</dd>
+          </div>
+          <div>
+            <dt>How it works</dt>
+            <dd>
+              <ul>
+                <li>One finger turns, two fingers move and zoom, and a tap flies to a planet.</li>
+                <li>A tap counts anything whose edge is within 28 pixels and picks the nearest.</li>
+                <li>A touch only becomes a drag after 10 pixels, because a fingertip moves a little while it taps.</li>
+                <li>Phones skip anti-aliasing. If frames stay slow for about a second and a half, the resolution drops a step, and it goes back up after 20 smooth seconds.</li>
+                <li>Black holes, stations and the wormhole have no side panel on the phone; a tap flies there and one line says what it is.</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <figure>
+        <video controls muted loop playsinline preload="none" poster="zenith/media/17-phone-poster.webp" src="zenith/media/17-phone.mp4" aria-label="The phone layout" width="852" height="1904"></video>
+        <figcaption>Clip, 11 s · the public map's phone layout, shown in a PC browser's phone view rather than on a real phone; scrolling sped up.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="s20">20 · Scanning projects and files</h2>
+    <p class="pull">The file list keeps itself.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Zenith scans each project's folder and sorts every file into a moon, a satellite or an asteroid.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>A board I have to keep up by hand goes stale.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>Some files landed in the wrong group (MIDI files went in as code), so the sorting rules grew, and I can move any file by hand. A large project buried its planet in moons, so there's a limit.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li><b>Moons</b> are the work itself: code, scripts, shaders and docs. <b>Satellites</b> are hand-set config files. <b>Asteroids</b> are images, models, audio, MIDI, archives and other binaries.</li>
+            <li>A planet shows at most 15 moons and satellites and 800 asteroids. Pinned files come first, then ones I added by hand, then the most recently changed.</li>
+            <li>Asteroids are drawn in batches, one per rock shape, so hundreds of rocks take only a few draws.</li>
+            <li>A scan runs every night. A scan that finds no files on Nox usually means Nox is asleep, so Zenith checks that first and keeps the last scan until Nox is back.</li>
+            <li>Each file can carry a one-line purpose written by a small language model on Nova. It only runs when I press the button: it reads the first 6,000 bytes, writes at most 12 words, and the drafts wait on a review page until I approve them. Files that hold secrets are never sent, and anything that looks like a key or a password is blanked first. When a file changes, its line is marked to check again. A nightly scan never writes purposes.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <h2 id="s21">21 · Working from the map</h2>
+    <p class="pull">Open a file, edit it, commit and publish without leaving the page.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Each planet keeps its next step, files, repo and links together. The planet panel has seven groups: Next step, Files, Code, App, Status, On the map and About.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Coming back to a project meant finding its folder, its repo and the place where I'd stopped. Here they're all on its planet.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The panel started with twelve groups and was cut to seven. Delete only appears on files and folders Zenith made itself; an undo bin was declined until a real need shows up.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li><b>Editor</b> · Monaco, the editor inside VS Code, loaded only on the desktop and only when first opened.</li>
+            <li><b>Saving is off everywhere except in folders I've listed.</b> The server checks it, so nothing in the browser can get around it. Files over 1 MB don't open for editing.</li>
+            <li>Before a save, Zenith checks that the file hasn't changed since I opened it, and backs up the old version. It keeps the last 10.</li>
+            <li>The new text goes into a temporary file that then replaces the old one, so a crash can't leave a half-written file.</li>
+            <li><b>Git</b> · commit, pull and push from the panel. Git never force pushes, resets or rebases. A pull goes through only when there's nothing to merge; when both sides changed, it stops and leaves the merge to me. Secret files are never committed, and a brand new folder is checked file by file before it can be.</li>
+            <li><b>Publish</b> · sends a finished site to its public copy, after a confirm, and never forced.</li>
+            <li><b>New file and folder</b> · with a live check for taken or bad names, and Undo on the toast.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="clips">
+      <video controls muted loop playsinline preload="none" poster="zenith/media/breakdown/clip-open-poster.webp" src="zenith/clips/open.mp4" aria-label="Opening a file" width="1600" height="1000"></video>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/breakdown/clip-edit-poster.webp" src="zenith/clips/edit.mp4" aria-label="Editing" width="1280" height="800"></video>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/breakdown/clip-commit-poster.webp" src="zenith/clips/commit.mp4" aria-label="Committing" width="1280" height="800"></video>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/breakdown/clip-publish-poster.webp" src="zenith/clips/publish.mp4" aria-label="Publishing" width="1280" height="800"></video>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/breakdown/clip-claude-poster.webp" src="zenith/clips/claude.mp4" aria-label="Keeping or undoing a suggested edit" width="1280" height="800"></video>
+      <figcaption>The five tour clips, 7 to 10 s each, recorded on a test planet: open a file, edit, commit, publish, keep or undo Claude's edits. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s22">22 · Working with an AI partner</h2>
+    <p class="pull">Claude suggests edits, and I keep or undo each block.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>I share files from any planet. Claude's suggested edits come back as copies that wait for my review, block by block, and nothing changes until I press Apply.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>I wanted help on my projects without giving anything outside my house a way into my machines.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>The flow was agreed before any of it was built: edits come back as copies, Zenith shows that an edit is waiting, I see each change as a block, Keep or Undo it, and one Apply writes them with a backup first.</dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Claude never reaches my computers directly. I choose what it sees.</li>
+            <li>On the map, a ship carries shared files from the planet to Claude's dock. When an edit comes back, Claude's ship flies out and waits beside the planet until I decide, then flies home; Apply flashes the planet.</li>
+            <li>The review window groups waiting edits by planet. Each file has a tick box, so I can apply some and leave others waiting. A file that isn't text gets Undo file instead.</li>
+            <li>Claude can also return a new file; it shows as a dashed waiting row and is made on Apply.</li>
+            <li>Once every edit from a share is decided, that share ends.</li>
+            <li>This is also how health pages and message senders were written for several of my apps.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="pair">
+      <img loading="lazy" src="zenith/media/19a-claude-ship-waiting.webp" alt="Claude's ship waiting beside a planet" width="2555" height="1322">
+      <img loading="lazy" src="zenith/media/19b-edit-review.webp" alt="The edit review window" width="1408" height="792">
+      <figcaption>Claude's ship waiting beside a planet, and the edit review it waits on. Captures from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s23">23 · Watching apps</h2>
+    <p class="pull">A broken app should be obvious; a sleeping computer should not look broken.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Any App planet can be watched. When its app stops answering, the planet dims and pulses slowly red, and a tag at the top lists every app that's down.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>I wanted to notice a failure from the map, without opening a log.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>One blip shouldn't turn a planet red, so an app is down only after two failed checks in a row; one good answer brings it straight back.</li>
+            <li>Nox is only on while I use it, so its apps turn quiet grey while it sleeps, never red. Red is kept for things that are really broken. Nova never dims.</li>
+            <li>Up has no pulse, by design; only trouble moves.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Each watched app is checked about once a minute.</li>
+            <li>Apps with no web page can use a plain connection check instead, which is weaker: it proves something answers on that port, not that the app works.</li>
+            <li>The last result is kept, so "down since" survives a restart of Zenith.</li>
+            <li>An app's RAM, CPU and GPU use show in its panel only, never on the map.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/20-planet-down.webp" alt="A planet in the down state" width="2560" height="1440">
+      <figcaption>A planet in the down state, with its red glow and down label. Rendered offline from Zenith's own code; the outage is staged, and the red tag at the top of the page isn't in this view.</figcaption>
+    </figure>
+
+    <h2 id="s24">24 · Ships as messages</h2>
+    <p class="pull">Every ship is a message from one app to another.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>Apps report their messages to Zenith, and a ship flies the route. A failed message flies red, stalls a little past halfway, blinks and breaks into sparks. Pushes and pulls fly through the wormhole.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>I wanted to see my apps talking.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>Reporting had to cost the apps nothing. An app sends one short message and carries on; if Zenith is off, nothing changes for the app.</li>
+            <li>Some messages follow from others: clock-ins arrive at Pulsar, then records go out. At first both ships left together. Then the second waited for an estimated flight time, which was too short. It now waits until the first ship has really landed.</li>
+            <li>Only real ships fly; there are no placeholder ships.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Apps that can't report are asked by Zenith once a minute instead.</li>
+            <li>A chained ship waits on its pad up to 2.2 seconds for a message reported a moment later, then for as long as the inbound ship needs, never more than 30 seconds in all, so one stuck flight can't hold up the rest.</li>
+            <li>The last 500 messages are kept. A page that wakes up skips messages older than two minutes, so it doesn't replay a whole night of ships.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <pre class="formula">export const HOLD_CAP = 30;  <span class="c">// no ship waits longer than this in all</span>
+export const GRACE = 2.2;    <span class="c">// seconds to wait for a message reported a moment later</span></pre>
+
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="zenith/media/21-pulsar-chain-staged-poster.webp" src="zenith/media/21-pulsar-chain-staged.mp4" aria-label="Ships flying from Pulsar" width="1920" height="1080"></video>
+      <figcaption>Clip, 6 s · Pulsar's messages as a chain of ships. A staged demo with three test messages, not a real daily run. Rendered offline from Zenith's own code.</figcaption>
+    </figure>
+
+    <h2 id="s25">25 · The public map</h2>
+    <p class="pull">The real map, with nothing private in it.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A separate, read-only copy of Zenith at <a href="https://paraminder-dhiman.github.io/zenith/" target="_blank" rel="noopener">paraminder-dhiman.github.io/zenith</a>, built with one button and published from my portfolio's repo. It first went live on December 22, 2026, with version 1.1.3. Version 1.0.0 was skipped, so the public map came first.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>I wanted to show the real map, not a video of it, without showing what's private in it.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>Security first, then the tour. The plan was settled in this order: the build and safety flow, the visitor's first minute, the tour stops, getting around, and whether the page is live or a snapshot.</li>
+            <li><b>Snapshot, not live.</b> The page has no connection to my server at all. Ships replay the real routes.</li>
+            <li><b>Every planet starts hidden.</b> Each one is set to Public, Anonymous or Hidden by hand, and a system's setting can make its planets stricter, never looser.</li>
+            <li><b>A visitor ship was designed and dropped.</b> I designed an original scout saucer in three versions, then dropped it so the page moves exactly like my own map.</li>
+            <li><b>Bending light stays on</b>, with no settings panel, and switches itself off on a phone that can't keep up. <b>Orbit lines stay on</b>, because they show the systems and how their orbits differ.</li>
+            <li><b>Names show on hover</b> (or first tap on a phone), so the map stays clean. L turns every name on or off, system, black hole and wormhole names too; the map opens with those on, so a new visitor can find their way.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li><b>One source, two builds.</b> The public build swaps the parts that talk to the server for small stand-ins, and it stops if any editor, git, settings, server or phone app code gets in:</li>
+          </ul>
+    <pre class="formula"><span class="c">// anything here would mean code that talks to the server got in: stop the build instead</span>
+const never = [/\/src\/(api|store|desktop|main)\.ts$/, /\/src\/phone\//, /monaco/,
+  /\/src\/ui\/(panel|dataview|files|git|edits|review)\.ts$/ <span class="c">/* … */</span>];
+load(id) { if (never.some((x) =&gt; x.test(p))) this.error(`${p} must never be in the public map`); }</pre>
+          <ul>
+            <li><b>An allowed list.</b> The map data is copied field by field from a list of allowed fields, so a new field stays out until I add it. Anonymous systems become "Private system", and anonymous planets lose their names and links.</li>
+            <li><b>Words that name a hidden thing drop out by themselves.</b> Any tour or card line that names a planet that isn't Public is left out.</li>
+            <li><b>File names never leave my server.</b> The page only gets how many files of each kind a planet has, and makes up moons to match.</li>
+            <li><b>A safety scan.</b> Before anything is written, every file of the page is read for addresses, folder paths, network shares, home network names, tokens and keys, private settings, private links, source maps, calls to Zenith's own server, and the name of anything that isn't Public. One match stops the build and says where it is.</li>
+            <li><b>Review before publish.</b> The button writes only the files that changed into the portfolio folder, never touches a file that isn't its own, and never pushes. I look over the change in the Portfolio planet's git panel, commit, then Publish.</li>
+            <li>Each script and stylesheet link carries a fingerprint of its contents, so a new build is never served from an old cache. The page ships with the licences of the open-source parts and an all rights reserved line for the rest.</li>
+            <li>The page opens with a 5 second intro that ends on Nova, then offers <b>Take the tour</b> or <b>Explore freely</b>. A small corner credit reads "Zenith · Paraminder Dhiman" and links to my portfolio; ? lists the controls. Since 1.1.6 visitors get the same photo mode as Zenith (P or the camera button), and H hides every button for a clean view.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <video controls muted playsinline preload="none" poster="zenith/media/01-main-video-poster.webp" src="zenith/media/01-main-video.mp4" aria-label="The public map's tour at Nova" width="1920" height="1080"></video>
+      <figcaption>Main video, 38 s · the public map: the intro, then the tour at Nova, Nox and the home network. Capture from the public map.</figcaption>
+    </figure>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/22-opening-choice.webp" alt="The opening choice" width="2560" height="1440">
+      <figcaption>The opening choice over Nova: Take the tour or Explore freely. Capture from the public map.</figcaption>
+    </figure>
+
+    <h2 id="s26">26 · The two tours</h2>
+    <p class="pull">Two guided tours of 14 stops each.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd><b>The tour</b> shows what Zenith is and the projects on it. <b>How it was made</b> goes through the decisions behind the look and the code, with this device's own frame times at the performance stop.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>A map with no guide is pretty but says little. Each stop says what it is and why, and a few technical notes say how.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>The plan had 9 stops; a second tour for the craft decisions came from my wish to show the thought behind every small choice.</li>
+            <li>The first full words read well but long. "People don't like reading so much", so the words were halved in 1.1.2: one line on what, one on why, a few short facts and at most three technical notes per stop. All 28 stops stayed.</li>
+            <li>Some longer notes were cut on purpose, to keep private things private.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Each stop names what it flies to (a machine, a planet, a system or a place) and a camera angle. A stop shows only while what it flies to is Public.</li>
+            <li>Flights between stops ease in and out and turn the shorter way round.</li>
+            <li>The count between Back and Next opens the list of stops. A stop shows the public links of the planet it flies to, and a stop at a system lists each Public planet's links. Technical notes always show, in their own section. On a phone, a sheet you pulled up stays up from stop to stop.</li>
+            <li>The Working from Zenith stop shows short muted clips of the real panels, recorded on a test planet, because the real panels can't ship.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>The stops</dt>
+        <dd>
+          <ul>
+            <li><b>The tour</b> · What Zenith is · Nova · Nox · The home network · Pulsar and its ships · Black Hole Shader · Toon Shader · Blender tools · The Last Arpeggio · Local AI · Backups and power cuts · Working from Zenith · How this map gets published · Claude's dock.</li>
+            <li><b>How it was made</b> · The painted look · Ink outlines · The sky · Six kinds of planets · How planets grow · Tilted orbits · The black holes · Bending light · Ship routes and failed messages · How the camera moves · The phone version · Performance on your device · Smooth panels · Things I tried and dropped.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/23-tour-card.webp" alt="A tour card beside a black hole" width="2560" height="1440">
+      <figcaption>A tour card open beside its stop, with its technical notes. Capture from the public map.</figcaption>
+    </figure>
+
+    <h2 id="s27">27 · Performance budget</h2>
+    <p class="pull">Zenith shares a graphics card with Unreal and Blender, so every effect earns its cost.</p>
+
+    <dl class="entries">
+      <div>
+        <dt>What</dt>
+        <dd>A fixed budget: no extra full-screen buffers, no bloom, no higher render resolution.</dd>
+      </div>
+      <div>
+        <dt>Why</dt>
+        <dd>Zenith stays open while I work in heavier tools. It has to leave them most of the card.</dd>
+      </div>
+      <div>
+        <dt>How it was decided</dt>
+        <dd>
+          <ul>
+            <li>A frame-time readout came first, so every change could be measured.</li>
+            <li>Dropping to 30 frames a second while the view was still was tried. It made clicking through menus feel jerky, so it was taken out.</li>
+            <li>Changing resolution while running, to chase frame rate, was tried on the desktop; rebuilding the image buffers caused a stutter of its own, so the desktop never does that.</li>
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>How it works</dt>
+        <dd>
+          <ul>
+            <li>Everything draws once, straight to the screen, with the shaders doing their own tone curve, grade, dither and colour output.</li>
+            <li>Resolution is capped at 1.25 times the screen's basic size, and on computers anti-aliasing (MSAA) smooths the rest. It follows a browser zoom, or a move to another screen, without a reload, still capped at 1.25.</li>
+            <li>A sizing bug was fixed in 1.1.5, in Zenith and on the public map: the 3D view was never given its size on the page, so it only filled the window at 100% browser zoom and 100% Windows scaling. Zoomed out it covered part of the window; scaled up it was cropped. Every resize now sets it.</li>
+            <li>The map draws at most 60 or 144 frames a second (144 by default), even on a faster screen.</li>
+            <li>The frame-time readout (M) shows frames per second, frame time, CPU time, and GPU time in browsers that allow it to be measured. It fades while a panel covers the map and never shows on a phone.</li>
+            <li>The painted sky pictures take about 57 MB of graphics memory, the largest single item. The disc noise lives in a 1 MB 3D texture.</li>
+            <li>Black holes got cheaper close up: fewer cloud sub-steps when a hole fills the screen, and a ray stops reading cloud once it's nearly opaque.</li>
+            <li>Sky bending skips every pixel past 12 times a lens's strength, and name tags are only updated when something they show has changed.</li>
+            <li>Asteroids are drawn in batches, one per rock shape.</li>
+          </ul>
+        </dd>
+      </div>
+    </dl>
+
+    <pre class="formula">const pr = Math.min(window.devicePixelRatio || 1, 1.25);
+<span class="c">// the shaders do their own tone mapping, grade, dither and sRGB output, so no post passes</span>
+<span class="c">// and no extra full-screen buffers: everything draws straight to the screen with MSAA</span>
+r.toneMapping = NoToneMapping;</pre>
+
+    <figure>
+      <img loading="lazy" src="zenith/media/24-frame-readout.webp" alt="The frame-time readout" width="1960" height="1102">
+      <figcaption>The frame-time readout over a busy view. Capture from Zenith.</figcaption>
+    </figure>
+
+    <h2 id="s28">28 · Tried and dropped</h2>
+    <p class="pull">Ideas that were built or mocked up, and then taken out.</p>
+
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">What</th><th scope="col">Why it went</th></tr></thead>
+        <tbody>
+          <tr><td>A tilted 2.5D map</td><td>A 3D mockup read much better, so the map was rebuilt in real 3D</td></tr>
+          <tr><td>A pulse view, dusty planets, a "recently touched" trail</td><td>Turned down at the planning stage</td></tr>
+          <tr><td>Flying with number keys</td><td>Turned down at the planning stage</td></tr>
+          <tr><td>Blueprint as a general style</td><td>Kept only for unfinished projects and blueprint photos</td></tr>
+          <tr><td>Status changing the planet's surface</td><td>The surface now only says what kind of project it is</td></tr>
+          <tr><td>Flat star flares facing the camera</td><td>They didn't feel part of the star; flares are now 3D loops</td></tr>
+          <tr><td>A painted star streak</td><td>Tried behind a switch, then removed</td></tr>
+          <tr><td>A warm wormhole inside</td><td>It looked detached from the blue rings round it</td></tr>
+          <tr><td>Stations docked onto the wormhole</td><td>Nothing may touch it</td></tr>
+          <tr><td>A round space station</td><td>It read as another planet; it got solar wings</td></tr>
+          <tr><td>Fading a star's glow up close</td><td>I didn't want to lose the glow; it's drawn behind the system instead</td></tr>
+          <tr><td>30 frames a second when the view is still</td><td>Menus felt jerky</td></tr>
+          <tr><td>IBM Plex Sans as the body font</td><td>Manrope read better in these panels</td></tr>
+          <tr><td>A git station on the map</td><td>Dropped when I reviewed the later list</td></tr>
+          <tr><td>A visitor ship on the public map</td><td>The page moves exactly like my own map instead</td></tr>
+          <tr><td>Welding beams fired from orbit</td><td>Some visitors read them as an attack; tugs now weld up close</td></tr>
+          <tr><td>Plates and scaffold on building planets</td><td>Mocked up with the up-close tugs, then dropped</td></tr>
+          <tr><td>A white-hot star middle and a hard planet highlight</td><td>Each read as one hard bright spot; removed in 1.1.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p>The flare and wormhole pictures in sections 7 and 14 show two of these.</p>
+    </div>
+
+    <h2 id="s29">29 · Media</h2>
+    <p class="pull">Where every picture and clip on this page comes from.</p>
+
+    <div class="prose">
+      <ul>
+        <li><b>Capture</b> · a recording or screenshot of Zenith or the public map.</li>
+        <li><b>Render</b> · drawn offline by Zenith 1.1.7's own scene code at the app's own settings, on a small stand-in map of planets that are Public. File counts, colours and orbit positions there are stand-ins, so a planet can look a little different from the live map.</li>
+        <li><b>Staged</b> · the situation was set up for the picture.</li>
+        <li>Files sit in <code>zenith/media/</code> and <code>zenith/clips/</code>.</li>
+      </ul>
+    </div>
+
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">Section</th><th scope="col">File</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>02-whole-map.webp</td><td>Capture</td></tr>
+          <tr><td>2</td><td>03-mockup-world.mp4</td><td>Capture, one name blurred</td></tr>
+          <tr><td>4</td><td>04-planet.webp</td><td>Capture</td></tr>
+          <tr><td>6</td><td>05-wide-sky.webp</td><td>Render</td></tr>
+          <tr><td>7</td><td>06-star-flare.mp4</td><td>Render</td></tr>
+          <tr><td>8</td><td>07-one-system.webp</td><td>Capture</td></tr>
+          <tr><td>9</td><td>08-being-built.webp</td><td>Render</td></tr>
+          <tr><td>9</td><td>09-blueprint-system.webp</td><td>Render</td></tr>
+          <tr><td>11</td><td>10-edge-on.webp</td><td>Render</td></tr>
+          <tr><td>12</td><td>11-nova-orbit.mp4</td><td>Capture</td></tr>
+          <tr><td>15</td><td>12-ship-docking.mp4</td><td>Render</td></tr>
+          <tr><td>15</td><td>13-claude-dock.webp</td><td>Render</td></tr>
+          <tr><td>17</td><td>14-planet-panel.webp</td><td>Capture</td></tr>
+          <tr><td>17</td><td>15-settings-window.webp</td><td>Capture</td></tr>
+          <tr><td>18</td><td>16-project-app-ticks.mp4</td><td>Capture, test planet</td></tr>
+          <tr><td>19</td><td>17-phone.mp4</td><td>Capture, PC browser phone view</td></tr>
+          <tr><td>21</td><td>clips/ (open, edit, commit, publish, claude)</td><td>Capture, test planet</td></tr>
+          <tr><td>22</td><td>19a-claude-ship-waiting.webp and 19b-edit-review.webp</td><td>Capture</td></tr>
+          <tr><td>23</td><td>20-planet-down.webp</td><td>Render, staged</td></tr>
+          <tr><td>24</td><td>21-pulsar-chain-staged.mp4</td><td>Render, staged demo</td></tr>
+          <tr><td>25</td><td>01-main-video.mp4</td><td>Capture, public map</td></tr>
+          <tr><td>25</td><td>22-opening-choice.webp</td><td>Capture, public map</td></tr>
+          <tr><td>26</td><td>23-tour-card.webp</td><td>Capture, public map</td></tr>
+          <tr><td>27</td><td>24-frame-readout.webp</td><td>Capture</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p><b>Pictures made for this write-up</b>, in <code>zenith/media/breakdown/</code>, from Zenith's own shader code:</p>
+    </div>
+
+    <div class="table">
+      <table>
+        <thead><tr><th scope="col">File</th><th scope="col">Shows</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td>stars-before-after.webp</td><td>The sky at about 117,000 and about 16,000 stars</td><td>Mockup world renders, Dec 17</td></tr>
+          <tr><td>hole-steps-24-12-smoothed.webp</td><td>A black hole close-up at 24 steps, 12 steps and "12 · smoothed"</td><td>Mockup world renders, Dec 16</td></tr>
+          <tr><td>lens-off-on.webp</td><td>The same view with bending light off and on</td><td>Mockup world renders, Dec 16</td></tr>
+          <tr><td>black-hole-first-vs-final.webp</td><td>The first flat bands against the final bent rays</td><td>Offline renders of the shader at the time, Dec 12</td></tr>
+          <tr><td>disc-ripples-before-after.webp</td><td>The disc after hours open, before and after the fix</td><td>Offline renders, Dec 13</td></tr>
+          <tr><td>flares-flat-vs-3d.webp</td><td>The flat flare and streak against the 3D plasma loop</td><td>Offline renders, Dec 12</td></tr>
+          <tr><td>wormhole-warm-vs-blue.webp</td><td>The warm inside that was tried and the blue one that stayed</td><td>Offline renders, Dec 12</td></tr>
+          <tr><td>planet-palettes.webp</td><td>The planet colour palettes</td><td>Rendered from the planet shader, Dec 15, before the highlight was removed</td></tr>
+          <tr><td>star-centre-before-after.webp</td><td>Stars before and after the white middle was removed</td><td>Mockup world renders, Dec 22</td></tr>
+          <tr><td>planet-shine-before-after.webp</td><td>Planets before and after the hard highlight was removed</td><td>Mockup world renders, Dec 22</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p class="sibling">Zenith · Paraminder Dhiman. Fonts: Unbounded and Manrope. Rendering: Three.js. The star cluster is painted from a reference photo of the Pleiades (Smithsonian Magazine). All rights reserved.</p>
+    </div>
+  </main>
+
+  <div class="foot-place">© 2026 Paraminder Dhiman</div>
+
+  <footer class="foot-note">
+    <span class="egg-side">Made with <span class="heart">♥</span> in Pune, India</span>
+    <button class="egg-dot" type="button" aria-label="A very small black hole"></button>
+    <span class="egg-side">No polygons were harmed</span>
+  </footer>
+
+</div>
+
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
