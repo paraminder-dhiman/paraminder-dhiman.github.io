@@ -975,6 +975,173 @@
     }).catch(function () { img.style.visibility = ""; });
   });
 
+  // ----- Open large.
+  // Every picture in a page's figures opens large in a viewer over the window, at its real size or as big as
+  // fits. Arrow keys move between them; Escape, the close button or a click beside it closes it. Clicking an
+  // open picture that has more detail to show switches between fitting the window and full size.
+  // Nothing to do for a new picture. If there's a bigger file, name it and its width on the image:
+  // data-large="images/name-full.webp" data-large-width="2560". A clip opens large if it has data-large.
+  // Pictures that already show at about their real size stay as they are.
+  var openable = [];                                     // { item, opener, link } in page order
+  var viewer = null, stage = null, shown = null;
+
+  function fileWidth(item) { return Number(item.getAttribute("data-large-width") || item.getAttribute("width")) || 0; }
+  function hasMore(entry) {
+    return entry.item.tagName === "VIDEO" || !!entry.link || fileWidth(entry.item) > entry.item.clientWidth * 1.15;
+  }
+  // The text under the large version: the clip's name, or the picture's label and caption from the page.
+  function captionOf(item) {
+    if (item.tagName === "VIDEO") return item.getAttribute("aria-label") || "";
+    var figure = item.closest("figure"), parts = [];
+    [".result-label", "figcaption"].forEach(function (s) {
+      var node = figure && figure.querySelector(s);
+      if (node) parts.push(node.textContent.replace(/\s+/g, " ").trim());
+    });
+    return parts.join(" · ");
+  }
+
+  function viewerButton(name, label, path) {
+    var b = el("button", "viewer-button " + name);
+    b.type = "button";
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+    viewer.appendChild(b);
+    return b;
+  }
+  function buildViewer() {
+    viewer = el("dialog", "viewer");
+    viewerButton("viewer-prev", "Previous", "M12.5 4L6.5 10l6 6").addEventListener("click", function () { step(-1); });
+    viewerButton("viewer-next", "Next", "M7.5 4l6 6-6 6").addEventListener("click", function () { step(1); });
+    viewerButton("viewer-close", "Close", "M4 4L16 16M16 4L4 16").autofocus = true;
+    stage = el("div", "viewer-stage");
+    viewer.appendChild(stage);
+    viewer._caption = el("p", "viewer-caption");
+    viewer.appendChild(viewer._caption);
+    document.body.appendChild(viewer);
+    viewer.addEventListener("click", function (event) {
+      if (event.target.tagName === "IMG") zoom(event);
+      else if (!event.target.closest(".viewer-media, .viewer-caption, .viewer-prev, .viewer-next")) viewer.close();
+    });
+    viewer.addEventListener("keydown", function (event) {
+      if (event.target.tagName === "VIDEO" || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); step(event.key === "ArrowLeft" ? -1 : 1); }
+    });
+    viewer.addEventListener("close", function () {
+      stage.textContent = "";                            // also stops the large clip
+      root.classList.remove("viewer-open");
+      var back = shown && (shown.link || shown.opener);
+      shown = null;
+      if (back) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+      resumeClips();
+    });
+  }
+
+  // How wide the open picture is at full size. Dense screens show the same detail in half the space.
+  function fullWidth(large) { return large._width / (window.devicePixelRatio >= 2 ? 2 : 1); }
+  function checkZoom() {
+    var large = stage && stage.querySelector("img");
+    if (!large) return;
+    stage.style.setProperty("--full", fullWidth(large) + "px");
+    if (!stage.classList.contains("is-full")) large.classList.toggle("can-zoom", fullWidth(large) > large.clientWidth * 1.1);
+  }
+  function zoom(event) {
+    var large = event.target;
+    if (stage.classList.contains("is-full")) { stage.classList.remove("is-full"); checkZoom(); return; }
+    if (!large.classList.contains("can-zoom")) return;
+    var box = large.getBoundingClientRect();
+    var x = (event.clientX - box.left) / box.width, y = (event.clientY - box.top) / box.height;
+    stage.classList.add("is-full");
+    stage.scrollLeft = x * large.offsetWidth - stage.clientWidth / 2;       // keep the clicked spot in view
+    stage.scrollTop = y * large.offsetHeight - stage.clientHeight / 2;
+  }
+
+  function show(entry) {
+    var item = entry.item, clip = item.tagName === "VIDEO";
+    var name = item.getAttribute("aria-label") || item.getAttribute("alt") || "";
+    var w = Number(item.getAttribute("width")) || 1600, h = Number(item.getAttribute("height")) || 900;
+    var large = el(clip ? "video" : "img", "viewer-media");
+    function size(width) { large._width = width; large.style.setProperty("--w", width + "px"); }
+    large.style.setProperty("--shape", w / h);
+    size(clip ? w : fileWidth(item) || w);
+    if (clip) {
+      large.muted = large.loop = large.controls = large.playsInline = true;
+      large.autoplay = !reduceMotion;
+      large.poster = item.poster;
+      large.setAttribute("aria-label", name);
+      Array.prototype.forEach.call(item.querySelectorAll("source"), function (s) { large.appendChild(s.cloneNode()); });
+    } else {
+      var small = item.currentSrc || item.src;
+      large.alt = name;
+      large.style.backgroundImage = 'url("' + small + '")';                 // the page's copy, until the big file is in
+      large.addEventListener("load", function () {
+        large.style.backgroundImage = "";
+        if (large.naturalWidth) size(large.naturalWidth);
+        checkZoom();
+      });
+      large.addEventListener("error", function () { if (large.src !== small) large.src = small; });
+      large.src = entry.link ? entry.link.href : item.getAttribute("data-large") || small;
+    }
+    shown = entry;
+    stage.classList.remove("is-full");
+    stage.textContent = "";
+    stage.appendChild(large);
+    viewer._caption.textContent = captionOf(item);
+    viewer._caption.hidden = !viewer._caption.textContent;
+    viewer.setAttribute("aria-label", name);
+    checkZoom();
+  }
+  function step(by) {
+    var list = openable.filter(hasMore), i = list.indexOf(shown);
+    if (list.length > 1) show(list[(i + by + list.length) % list.length]);
+  }
+  function openLarge(entry) {
+    if (!viewer) buildViewer();
+    viewer.classList.toggle("is-single", openable.filter(hasMore).length < 2);
+    holdClips();                                         // nothing behind it needs to keep playing
+    root.classList.add("viewer-open");
+    viewer.showModal();
+    show(entry);
+  }
+
+  if (window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+    var OPEN_ICON = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5h4.5V8M16.5 3.5L11.5 8.5M8 16.5H3.5V12M3.5 16.5l5-5"/></svg>';
+    // Left alone: pictures where a click or a hover already does something, and tiles.
+    var LEAVE = ".compare-slider, .line-demo, .tile-pair, .on-theme, .video-link";
+    Array.prototype.forEach.call(document.querySelectorAll("main figure img[width], main video[data-large]"), function (item) {
+      if (item.closest(LEAVE)) return;
+      var entry = { item: item, opener: null, link: null }, link = item.closest("a");
+      if (link) {                                        // already linked to its big file: open that here instead
+        if (!/\.(webp|png|jpe?g)$/i.test(link.pathname)) return;
+        entry.link = link;
+        link.classList.add("can-open");
+        link.insertAdjacentHTML("beforeend", '<span class="open-large">' + OPEN_ICON + "</span>");
+        link.addEventListener("click", function (event) {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;     // a new tab, as asked
+          event.preventDefault();
+          openLarge(entry);
+        });
+      } else {
+        var wrap = el("span", "can-open");
+        item.parentNode.insertBefore(wrap, item);
+        wrap.appendChild(item);
+        entry.opener = el("button", "open-large");
+        entry.opener.type = "button";
+        entry.opener.innerHTML = OPEN_ICON;
+        entry.opener.setAttribute("aria-label", item.tagName === "VIDEO" ? "Open large: " + item.getAttribute("aria-label") : "Open this picture large");
+        entry.opener.addEventListener("click", function () { openLarge(entry); });
+        wrap.appendChild(entry.opener);
+      }
+      openable.push(entry);
+    });
+    var checkOpenable = function () {
+      openable.forEach(function (entry) { if (entry.opener) entry.opener.hidden = !hasMore(entry); });
+      checkZoom();
+    };
+    checkOpenable();
+    window.addEventListener("load", checkOpenable);
+    window.addEventListener("resize", checkOpenable);
+  }
+
   // ----- Clips.
   // Screen recordings on a page play silently on a loop. Each one is only fetched when it comes within about
   // a screen of view, plays while it's near, and pauses when it's well away, so a page with many clips opens
@@ -987,16 +1154,24 @@
     if (video.hasAttribute("poster") && !video.controls) video.preload = "none";
     video.load();
   }
+  // While something is open large, the clips behind it wait.
+  function holdClips() {
+    clips.forEach(function (v) { if (!v.paused) { v._held = true; v.pause(); } });
+  }
+  function resumeClips() {
+    if (playClip) clips.forEach(function (v) { if (v._close && v.paused) playClip(v); });
+  }
+  var playClip = null;
   if (reduceMotion) {
     clips.forEach(park);
   } else if (clips.length && "IntersectionObserver" in window) {
-    var playClip = function (video) {
-      if (video._stopped) return;                       // the visitor paused it
+    playClip = function (video) {
+      if (video._stopped || (viewer && viewer.open)) return;   // the visitor paused it, or something is open large
       video._held = false;
       var started = video.play();
       if (started && started.catch) started.catch(function (error) {
         // The browser doesn't let videos start by themselves (a setting, or battery saving): offer the controls.
-        if (error && error.name === "NotAllowedError") video.controls = true;
+        if (error && error.name === "NotAllowedError" && !video.closest(".can-open")) video.controls = true;
       });
     };
     clips.forEach(function (video) {
@@ -1037,7 +1212,7 @@
     window.addEventListener("resize", watchClips);
     // Coming back to the tab: carry on with any clip the browser paused meanwhile.
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) clips.forEach(function (v) { if (v._close && v.paused) playClip(v); });
+      if (!document.hidden) resumeClips();
     });
   }
 })();

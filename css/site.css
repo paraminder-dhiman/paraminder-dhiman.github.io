@@ -546,6 +546,9 @@ main:focus { outline: none; }   /* the content is focused quietly on load for ke
 
 @media (min-width: 761px) and (min-height: 560px) {
   html, body { height: 100%; overflow: hidden; }
+  /* Hidden overflow can still be scrolled by a jump to a link inside the page. The footer's effect canvases
+     reach about 32px below the window, so a jump pushed the whole frame up by that much. Clip can't scroll. */
+  body { overflow: clip; display: flow-root; }
   .sheet {
     height: calc(100vh - 2 * var(--edge));
     height: calc(100dvh - 2 * var(--edge));
@@ -1060,7 +1063,106 @@ html.menu-open .to-top { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
+/* ---------- Open large ----------
+   Pictures in a page's figures, and clips marked data-large, open in a viewer over the whole window.
+   js/site.js wraps each one in .can-open and lays a see-through button over it. */
+.can-open { position: relative; display: block; min-width: 0; }
+.panel-shot .can-open, .split .can-open { width: fit-content; max-width: 100%; }   /* these pictures have a set width */
+.open-large {
+  position: absolute;
+  inset: 0;
+  width: 100%;      /* a button doesn't stretch to its edges by itself */
+  height: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.open-large[hidden] { display: none; }
+.open-large svg {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  box-sizing: content-box;
+  padding: 5px;
+  border: 1px solid var(--rule);
+  background: var(--menu-glass);
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.can-open:hover .open-large svg, .can-open:focus-visible .open-large svg, .open-large:focus-visible svg { opacity: 1; }
+@media (hover: none) { .open-large svg { opacity: 1; color: var(--soft); } }
+.open-large:focus-visible, .can-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 68px 24px 20px;
+  border: 0;
+  background: var(--menu-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+  color: var(--text);
+  overflow: hidden;
+}
+.viewer::backdrop { background: none; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; animation: viewer-in 0.2s ease-out; }
+@keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
+.viewer-stage { display: flex; min-width: 0; min-height: 0; overflow: auto; container-type: size; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hair) transparent; }
+/* as large as fits, never wider than the file itself */
+.viewer-media {
+  flex: none;
+  display: block;
+  width: min(100% - 12px, var(--w), (100vh - 150px) * var(--shape));
+  width: min(100cqw - 12px, var(--w), (100cqh - 12px) * var(--shape));
+  height: auto;
+  aspect-ratio: var(--shape);
+  margin: auto;
+  background: var(--video-bg) center / 100% 100% no-repeat;
+  outline: 1px solid var(--hair);
+  outline-offset: 4px;
+}
+.viewer-media.can-zoom { cursor: zoom-in; }
+.viewer-stage.is-full .viewer-media { width: var(--full); cursor: zoom-out; }
+.viewer-caption { max-width: 900px; margin: 14px auto 0; font-size: 15px; line-height: 1.5; color: var(--soft); text-align: center; }
+.viewer-button {
+  position: absolute;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+.viewer-prev { left: 24px; }
+.viewer-next { left: 76px; }
+.viewer-close { right: 24px; }
+.viewer.is-single .viewer-prev, .viewer.is-single .viewer-next { display: none; }
+.viewer-button:hover { color: var(--accent); border-color: var(--accent); background: var(--tint); }
+.viewer-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.viewer-open { overflow: hidden; }
+@media (max-width: 760px) {
+  .viewer { padding: 68px 10px 14px; }
+  .viewer-prev { left: 10px; }
+  .viewer-next { left: 62px; }
+  .viewer-close { right: 10px; }
+  .viewer-caption { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .viewer[open] { animation: none; } .open-large svg { transition: none; } }
+
 /* Less transparency asked for · the phone header and menu go solid too. */
 @media (prefers-reduced-transparency: reduce) {
-  .masthead, html.menu-open .rail, .menu-head, .to-top { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .masthead, html.menu-open .rail, .menu-head, .to-top, .viewer, .open-large svg { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
