@@ -59,7 +59,7 @@
     </div>
 
     <figure>
-      <img src="images/black-hole/01-hero.jpg" width="1600" height="900" alt="The black hole seen at a low angle: a bright orange accretion disk wraps around a black shadow, its far side bent up over the top, against a starfield and the Milky Way.">
+      <img src="images/black-hole/01-hero.webp" width="1600" height="900" alt="The black hole seen at a low angle: a bright orange accretion disk wraps around a black shadow, its far side bent up over the top, against a starfield and the Milky Way.">
     </figure>
 
     <div class="video">
@@ -127,7 +127,7 @@ M = the hole's mass</pre>
       <p>Each step applies half of the bend, moves the ray, then applies the other half. This is the leapfrog method, which keeps paths stable even when they swing tightly around the hole, so the thin ring of light at the shadow's edge stays sharp. Steps are small inside the disk, where detail matters, and grow with distance outside it, but never so large that a ray jumps over the disk.</p>
     </div>
     <figure>
-      <img src="images/black-hole/02-from-above.jpg" width="1600" height="900" alt="The black hole seen from above: the disk is a wide orange spiral around a round black shadow with a thin bright ring at its edge." loading="lazy">
+      <img src="images/black-hole/02-from-above.webp" width="1600" height="900" alt="The black hole seen from above: the disk is a wide orange spiral around a round black shadow with a thin bright ring at its edge." loading="lazy">
       <figcaption>From above, the disk's far side is no longer lifted over the top, and the thin bright ring at the edge of the shadow shows clearly.</figcaption>
     </figure>
 
@@ -137,7 +137,7 @@ M = the hole's mass</pre>
       <p>Light comes from the centre. Each sample sends a short shadow ray toward it and dims by how much gas is in the way, so the inner disk shades the outer disk. Within each step, the light fades with depth following the Beer–Lambert law, so thick gas turns opaque and thin gas stays see-through.</p>
     </div>
     <figure>
-      <img src="images/black-hole/03-presets.jpg" width="1600" height="900" alt="Three versions of the black hole side by side: Classic with the colour curve and no Doppler, Default with physical colour and Doppler, and Physical, hotter and fully physical." loading="lazy">
+      <img src="images/black-hole/03-presets.webp" width="1600" height="900" alt="Three versions of the black hole side by side: Classic with the colour curve and no Doppler, Default with physical colour and Doppler, and Physical, hotter and fully physical." loading="lazy">
       <figcaption>The three presets: Classic, Default and Physical.</figcaption>
     </figure>
 
@@ -147,15 +147,15 @@ M = the hole's mass</pre>
       <p>Both effects combine into one factor that scales brightness and shifts the gas's temperature. Temperature sets colour through a blackbody curve: the inner edge is hottest and the disk cools outward. A Physical Colour slider blends from the artist's colour curve to this physical colour, and Doppler Intensity scales the effect, so the same shader can look accurate or stylised.</p>
     </div>
     <figure>
-      <img src="images/black-hole/04-doppler.jpg" width="1600" height="900" alt="Two renders compared: with Doppler 0 both sides of the disk are equally bright, with Doppler 1 the approaching side is brighter and whiter." loading="lazy">
+      <img src="images/black-hole/04-doppler.webp" width="1600" height="900" alt="Two renders compared: with Doppler 0 both sides of the disk are equally bright, with Doppler 1 the approaching side is brighter and whiter." loading="lazy">
       <figcaption>Doppler off and on. With it on, the side moving toward the camera is brighter and whiter.</figcaption>
     </figure>
     <figure>
-      <img src="images/black-hole/05-temperature.jpg" width="1600" height="900" alt="Four renders at inner temperatures of 2500, 4000, 8000 and 12000 kelvin, going from deep red and orange to white and pale blue." loading="lazy">
+      <img src="images/black-hole/05-temperature.webp" width="1600" height="900" alt="Four renders at inner temperatures of 2500, 4000, 8000 and 12000 kelvin, going from deep red and orange to white and pale blue." loading="lazy">
       <figcaption>Inner temperature from 2,500 K to 12,000 K.</figcaption>
     </figure>
     <figure>
-      <img src="images/black-hole/06-colour.jpg" width="1600" height="900" alt="Two renders: one with a custom pink light colour and Physical Colour at 0, and the default orange with Physical Colour at 1." loading="lazy">
+      <img src="images/black-hole/06-colour.webp" width="1600" height="900" alt="Two renders: one with a custom pink light colour and Physical Colour at 0, and the default orange with Physical Colour at 1." loading="lazy">
       <figcaption>With Physical Colour at 0, any light colour works. At 1, colour comes from temperature.</figcaption>
     </figure>
 
@@ -170,13 +170,13 @@ M = the hole's mass</pre>
       <p>The HLSL node takes 30 inputs and returns three outputs: the disk colour, the bent ray direction and a mask for the shadow. The graph around it handles the camera, the sky lookup and the final composite. In the material instance, parameters are grouped by what an artist would reach for: disk, fog, light, shadow, Doppler, animation and quality.</p>
     </div>
     <figure>
-      <img src="images/black-hole/07-parameters.jpg" width="1600" height="900" alt="The material instance's parameter panel, grouped into Accretion Disk, Animation, Background, Black Hole, Doppler, Fog, Light, Quality and Shadow." loading="lazy">
+      <img src="images/black-hole/07-parameters.webp" width="1600" height="900" alt="The material instance's parameter panel, grouped into Accretion Disk, Animation, Background, Black Hole, Doppler, Fog, Light, Quality and Shadow." loading="lazy">
     </figure>
     <figure>
-      <img src="images/black-hole/08-graph-parameters.jpg" width="1600" height="900" alt="The material graph's parameters, wired into the custom HLSL node." loading="lazy">
+      <img src="images/black-hole/08-graph-parameters.webp" width="1600" height="900" alt="The material graph's parameters, wired into the custom HLSL node." loading="lazy">
     </figure>
     <figure>
-      <img src="images/black-hole/09-graph-composite.jpg" width="1600" height="900" alt="The end of the material graph, where the bent direction samples the sky and the disk colour is composited over it." loading="lazy">
+      <img src="images/black-hole/09-graph-composite.webp" width="1600" height="900" alt="The end of the material graph, where the bent direction samples the sky and the disk colour is composited over it." loading="lazy">
       <figcaption>The custom node's outputs: the bent direction samples the sky, and the disk colour goes over it.</figcaption>
     </figure>
 

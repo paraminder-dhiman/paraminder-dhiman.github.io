@@ -13,7 +13,7 @@
     ["localhost", "127.0.0.1", ""].indexOf(location.hostname) !== -1;
 
   // Light or dark. The page sets it on <html data-theme="..."> before it draws (see each page's <head>).
-  // The few page images that come in two versions are named name-dark.jpg and name-light.jpg and carry
+  // The few page images that come in two versions are named name-dark.webp and name-light.webp and carry
   // data-themed. Tiles are one transparent image each and work in both themes.
   var root = document.documentElement;
   function theme() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
@@ -856,11 +856,10 @@
     toTop.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5V4M4.8 9.2L10 4l5.2 5.2"/></svg>';
     content.parentNode.insertBefore(toTop, content.nextSibling);
 
-    var players = content.querySelectorAll("video[controls]");
     var ownScroll = function () { return /auto|scroll/.test(getComputedStyle(content).overflowY); };
     var overControls = function () {
       var b = toTop.getBoundingClientRect();
-      return Array.prototype.some.call(players, function (v) {
+      return Array.prototype.some.call(content.querySelectorAll("video[controls]"), function (v) {
         var r = v.getBoundingClientRect();
         return r.right > b.left && r.left < b.right && r.bottom > b.top && r.bottom - 56 < b.bottom;
       });
@@ -976,11 +975,69 @@
     }).catch(function () { img.style.visibility = ""; });
   });
 
-  // Screen recordings on a page play silently on a loop. With reduced motion asked for, they stay on their still frame.
+  // ----- Clips.
+  // Screen recordings on a page play silently on a loop. Each one is only fetched when it comes within about
+  // a screen of view, plays while it's near, and pauses when it's well away, so a page with many clips opens
+  // fast. A video the visitor has paused stays paused. Without JavaScript they simply all play.
+  // With reduced motion asked for, they stay on their still frame.
+  var clips = Array.prototype.slice.call(document.querySelectorAll("video[autoplay]"));
+  // Stop a clip that has already started fetching, and leave its still frame up.
+  function park(video) {
+    video.removeAttribute("autoplay");
+    if (video.hasAttribute("poster") && !video.controls) video.preload = "none";
+    video.load();
+  }
   if (reduceMotion) {
-    Array.prototype.forEach.call(document.querySelectorAll("video[autoplay]"), function (video) {
-      video.removeAttribute("autoplay");
-      video.load();
+    clips.forEach(park);
+  } else if (clips.length && "IntersectionObserver" in window) {
+    var playClip = function (video) {
+      if (video._stopped) return;                       // the visitor paused it
+      video._held = false;
+      var started = video.play();
+      if (started && started.catch) started.catch(function (error) {
+        // The browser doesn't let videos start by themselves (a setting, or battery saving): offer the controls.
+        if (error && error.name === "NotAllowedError") video.controls = true;
+      });
+    };
+    clips.forEach(function (video) {
+      var box = video.getBoundingClientRect();
+      if (box.top > window.innerHeight * 2 || box.bottom < -window.innerHeight) {
+        park(video);
+        video.preload = "none";
+      } else video.removeAttribute("autoplay");
+      // A pause that isn't ours is the visitor's, unless the browser paused it with the tab in the background.
+      video.addEventListener("pause", function () {
+        if (video.paused && !video._held && !video.ended && !document.hidden) video._stopped = true;
+      });
+      video.addEventListener("play", function () { video._stopped = false; });
+    });
+
+    // The distances are measured from whatever scrolls: the content area on larger screens, else the page.
+    var watchers = [], watching = null;
+    var watchClips = function () {
+      var own = !!content && /auto|scroll/.test(getComputedStyle(content).overflowY);
+      if (own === watching) return;
+      watching = own;
+      watchers.forEach(function (w) { w.disconnect(); });
+      var near = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) e.target.preload = "auto"; });
+      }, { root: own ? content : null, rootMargin: "100% 0px" });
+      var close = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var video = e.target;
+          video._close = e.isIntersecting;
+          if (video._close) playClip(video);
+          else if (!video.paused) { video._held = true; video.pause(); }
+        });
+      }, { root: own ? content : null, rootMargin: "25% 0px" });
+      watchers = [near, close];
+      clips.forEach(function (video) { near.observe(video); close.observe(video); });
+    };
+    watchClips();
+    window.addEventListener("resize", watchClips);
+    // Coming back to the tab: carry on with any clip the browser paused meanwhile.
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) clips.forEach(function (v) { if (v._close && v.paused) playClip(v); });
     });
   }
 })();

@@ -59,7 +59,7 @@
     </div>
 
     <figure>
-      <video autoplay muted loop playsinline width="1920" height="1080" poster="images/unravel/demo-poster.jpg" aria-label="Screen recording of Unravel in Blender: painting three tears on denim draped over a block, then the rendered view with frayed threads.">
+      <video autoplay muted loop playsinline width="1920" height="1080" poster="images/unravel/demo-poster.webp" aria-label="Screen recording of Unravel in Blender: painting three tears on denim draped over a block, then the rendered view with frayed threads.">
         <source src="images/unravel/demo.webm" type="video/webm">
         <source src="images/unravel/demo.mp4" type="video/mp4">
       </video>
@@ -118,11 +118,11 @@
       <p>Each thread layer now has a Direction group. Flow turns the threads from the weave into the hole. Aim sends them straight across the edge or toward the middle of the hole. Follow Curvature bends them along the surface the cloth would have had, and Stay in Hole stops them before the far side.</p>
     </div>
     <figure>
-      <img src="images/unravel/direction.jpg" width="1600" height="800" alt="The same ragged tear in a burlap ball, twice. With Flow at 0 the threads follow the weave and stick out past the hole over the cloth. With Flow at 1 they point into the hole, hug the ball's curve and stop short of the far side." loading="lazy">
+      <img src="images/unravel/direction.webp" width="1600" height="800" alt="The same ragged tear in a burlap ball, twice. With Flow at 0 the threads follow the weave and stick out past the hole over the cloth. With Flow at 1 they point into the hole, hug the ball's curve and stop short of the far side." loading="lazy">
     </figure>
     <div class="compare two">
-      <figure><span class="result-label">1.0</span><img src="images/unravel/sculpt-v1-0.jpg" width="800" height="800" alt="The artist's sculpted cloth in 1.0: threads spread out over the cloth all around a large tear." loading="lazy"></figure>
-      <figure><span class="result-label">1.1 · Flow, Follow Curvature, Stay in Hole</span><img src="images/unravel/sculpt-v1-1.jpg" width="800" height="800" alt="The same tear in 1.1: the threads point into the hole and lie closer to the cloth's surface." loading="lazy"></figure>
+      <figure><span class="result-label">1.0</span><img src="images/unravel/sculpt-v1-0.webp" width="800" height="800" alt="The artist's sculpted cloth in 1.0: threads spread out over the cloth all around a large tear." loading="lazy"></figure>
+      <figure><span class="result-label">1.1 · Flow, Follow Curvature, Stay in Hole</span><img src="images/unravel/sculpt-v1-1.webp" width="800" height="800" alt="The same tear in 1.1: the threads point into the hole and lie closer to the cloth's surface." loading="lazy"></figure>
     </div>
     <p class="caption">The artist's own sculpted cloth, shown with their permission.</p>
 
@@ -133,8 +133,8 @@
         <p>Detect Holes finds the mesh's open edge loops and gives them the same lip and threads as a painted tear, keeping their outlines exactly as modelled. A mesh's hems and openings are open loops too, so Ignore Boundaries leaves out the longest ones, and a single hole can be marked or cleared by hand in Edit Mode.</p>
       </div>
       <div class="compare cols">
-        <figure><span class="result-label">Detect Holes off</span><img src="images/unravel/detect-off.jpg" width="800" height="656" alt="A hole modelled into the artist's sculpt, bare, with no lip or threads." loading="lazy"></figure>
-        <figure><span class="result-label">On · nothing painted</span><img src="images/unravel/detect-on.jpg" width="800" height="656" alt="The same hole with Detect Holes on: a torn lip and frayed threads pointing into it, with its outline unchanged." loading="lazy"></figure>
+        <figure><span class="result-label">Detect Holes off</span><img src="images/unravel/detect-off.webp" width="800" height="656" alt="A hole modelled into the artist's sculpt, bare, with no lip or threads." loading="lazy"></figure>
+        <figure><span class="result-label">On · nothing painted</span><img src="images/unravel/detect-on.webp" width="800" height="656" alt="The same hole with Detect Holes on: a torn lip and frayed threads pointing into it, with its outline unchanged." loading="lazy"></figure>
       </div>
     </div>
 
@@ -151,13 +151,13 @@
       <p>Live tears are a modifier on top of the cloth, so a cloth simulation would never see the holes. Bake Tears cuts the holes into the mesh itself, so the simulation moves the torn cloth properly. The thickness, threads and strands stay live and follow the moving cloth, because they're worked out at the cloth's rest shape and then carried onto the deformed surface.</p>
     </div>
     <figure>
-      <img src="images/unravel/simulation.jpg" width="1600" height="507" alt="The same cloth twice: flat at frame 1 with its tears baked, then falling at frame 16 with the tears opening." loading="lazy">
+      <img src="images/unravel/simulation.webp" width="1600" height="507" alt="The same cloth twice: flat at frame 1 with its tears baked, then falling at frame 16 with the tears opening." loading="lazy">
     </figure>
     <div class="prose">
       <p>Apply Unravel turns everything into plain objects for export. Threads become either hair curves, for Blender, Alembic and USD, or a light tube mesh for FBX, glTF and game engines. On rigged cloth, the thread mesh is given the cloth's bone weights so it bends with the rig. The original setup is kept in a hidden backup, and Restore brings it all back.</p>
     </div>
     <figure>
-      <img src="images/unravel/apply-mesh.jpg" width="1600" height="1056" alt="Threads applied as a mesh, shown in orange on grey cloth: 17,924 thread faces with 4 sides and detail 0.6." loading="lazy">
+      <img src="images/unravel/apply-mesh.webp" width="1600" height="1056" alt="Threads applied as a mesh, shown in orange on grey cloth: 17,924 thread faces with 4 sides and detail 0.6." loading="lazy">
     </figure>
 
     <h2>Technical breakdown</h2>
@@ -194,7 +194,7 @@
         <p>The lip comes from the distance to the hole edges. A smooth falloff over Lip Width sets how far a back layer is pushed along the cloth's smoothed normals, and walls join the two, so the torn edge reads as solid cloth rather than a paper-thin cut. Where the cloth curves tightly the push is capped, so the edge can't fold through itself.</p>
       </div>
       <figure>
-        <a href="images/unravel/tears-graph.png" target="_blank" rel="noopener"><img src="images/unravel/tears-graph.jpg" width="1600" height="625" alt="A section of the Tears node group in Blender's Geometry Nodes editor." loading="lazy"></a>
+        <a href="images/unravel/tears-graph-full.webp" target="_blank" rel="noopener"><img src="images/unravel/tears-graph.webp" width="1600" height="625" alt="A section of the Tears node group in Blender's Geometry Nodes editor." loading="lazy"></a>
         <figcaption>Part of the Tears group: the switch between live and baked holes, the rest position block that keeps the lip steady on moving cloth, and the falloff that sets how far the lip is pushed. Click for full size.</figcaption>
       </figure>
     </div>
@@ -206,8 +206,8 @@
         <p>Now, after the cut, faces hanging by one edge and corners where two groups of faces only touch at a point are trimmed away, and loose pieces under 2% of the piece they came from are removed. With the capped lip on top, their mesh went from 18 spike faces to 2, and both of those were already in the sculpt.</p>
       </div>
       <div class="compare cols">
-        <figure><span class="result-label">1.0</span><img src="images/unravel/lip-before.jpg" width="560" height="560" alt="A thick torn edge on the artist's triangulated sculpt in 1.0, with long spikes sticking out of the lip." loading="lazy"></figure>
-        <figure><span class="result-label">1.1</span><img src="images/unravel/lip-after.jpg" width="560" height="560" alt="The same edge in 1.1: a smooth lip with no spikes." loading="lazy"></figure>
+        <figure><span class="result-label">1.0</span><img src="images/unravel/lip-before.webp" width="560" height="560" alt="A thick torn edge on the artist's triangulated sculpt in 1.0, with long spikes sticking out of the lip." loading="lazy"></figure>
+        <figure><span class="result-label">1.1</span><img src="images/unravel/lip-after.webp" width="560" height="560" alt="The same edge in 1.1: a smooth lip with no spikes." loading="lazy"></figure>
       </div>
     </div>
 
@@ -339,7 +339,7 @@
         </ol>
         <div class="prose"><p>All the actions are also in the Object menu and in search, the Make Unravel step is in the right-click menu, and Mark as Tear and Clear Tear are in Edit Mode's Edge menu. In Solid view the panel also points out that thread width only shows in Material Preview and Rendered view.</p></div>
       </div>
-      <figure class="panel-shot wide"><img src="images/unravel/panel-v1.1.png" width="413" height="1086" alt="The Unravel sidebar tab in 1.1: Presets, Scale and Apply Unravel, the Tears settings with Detect Holes, Bake Tears, and the Threads section with Fray Threads open on its Shape and Direction groups." loading="lazy"></figure>
+      <figure class="panel-shot wide"><img src="images/unravel/panel-v1.1.webp" width="413" height="1086" alt="The Unravel sidebar tab in 1.1: Presets, Scale and Apply Unravel, the Tears settings with Detect Holes, Bake Tears, and the Threads section with Fray Threads open on its Shape and Direction groups." loading="lazy"></figure>
     </div>
   </main>
 

@@ -58,7 +58,7 @@
     </div>
 
     <figure>
-      <img src="images/stylized-toon/01-hero.jpg" width="1600" height="900" alt="Six spheres, a cube, a cylinder and a cone on a tiled floor, shaded in flat colour bands with purple shadows, cross hatching on the shadow sides and black ink outlines.">
+      <img src="images/stylized-toon/01-hero.webp" width="1600" height="900" alt="Six spheres, a cube, a cylinder and a cone on a tiled floor, shaded in flat colour bands with purple shadows, cross hatching on the shadow sides and black ink outlines.">
     </figure>
 
     <h2>How it fits together</h2>
@@ -104,19 +104,19 @@
     </figure>
     <div class="figure-grid">
       <figure>
-        <img src="images/stylized-toon/02-extracted-light.jpg" width="800" height="450" alt="The extracted light: the scene with its textures removed, leaving only light and shadow." loading="lazy">
+        <img src="images/stylized-toon/02-extracted-light.webp" width="800" height="450" alt="The extracted light: the scene with its textures removed, leaving only light and shadow." loading="lazy">
         <figcaption>Extracted light · scene colour ÷ reflectance</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/02-bands.jpg" width="800" height="450" alt="The light split into three flat bands with soft one-pixel edges." loading="lazy">
+        <img src="images/stylized-toon/02-bands.webp" width="800" height="450" alt="The light split into three flat bands with soft one-pixel edges." loading="lazy">
         <figcaption>Bands · three steps, anti-aliased edges</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/02-hatching.jpg" width="800" height="450" alt="The hatching pass on its own: pencil lines in the shadows, world anchored." loading="lazy">
+        <img src="images/stylized-toon/02-hatching.webp" width="800" height="450" alt="The hatching pass on its own: pencil lines in the shadows, world anchored." loading="lazy">
         <figcaption>Hatching · world anchored, up to three tiers</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/02-lines.jpg" width="800" height="450" alt="The lines pass on its own: thin ink silhouettes around every object." loading="lazy">
+        <img src="images/stylized-toon/02-lines.webp" width="800" height="450" alt="The lines pass on its own: thin ink silhouettes around every object." loading="lazy">
         <figcaption>Lines · silhouettes, creases, object IDs</figcaption>
       </figure>
     </div>
@@ -152,14 +152,14 @@ metal    = saturate((max(F0) − 0.08) ÷ 0.42)   <span class="c">how metallic, 
       <p>Dividing by the surface colour alone isn't enough. Metals have almost no surface colour, and dark materials still reflect a little, so their reflections came out as bright glowing lines on the floor's dark grid. The fix was to divide by the total reflectance: surface colour plus how much the surface reflects at that angle and roughness, using Epic's fitted Fresnel curve. That one change made metals behave and removed the leak.</p>
     </div>
     <figure>
-      <img src="images/stylized-toon/03-light-extraction.jpg" width="1600" height="900" alt="The extracted light shown twice. On the left, dividing by surface colour only, the floor's dark grid lines glow. On the right, dividing by total reflectance, they are gone." loading="lazy">
+      <img src="images/stylized-toon/03-light-extraction.webp" width="1600" height="900" alt="The extracted light shown twice. On the left, dividing by surface colour only, the floor's dark grid lines glow. On the right, dividing by total reflectance, they are gone." loading="lazy">
       <figcaption>Divide by surface colour only, and divide by total reflectance.</figcaption>
     </figure>
     <div class="prose">
       <p>Hatching later exposed a limit of taking light out of a finished image. Seen at a shallow angle, the floor reflects mostly sky, which is far dimmer than the sun. Dividing by the full reflectance assumed the reflection was as bright as the sun, so dark tiles came out too dark, dropped a band and got hatched in full sunlight. That's what the weight w is for: non-metals count only half their reflection, while metals, where reflection is all there is, count all of it.</p>
     </div>
     <figure>
-      <img src="images/stylized-toon/07-false-hatching.jpg" width="1600" height="900" alt="The hatching pass on the far floor. On the left, dark checker tiles are hatched in full sun. On the right, with the reflection weight at 0.5, they are clean." loading="lazy">
+      <img src="images/stylized-toon/07-false-hatching.webp" width="1600" height="900" alt="The hatching pass on the far floor. On the left, dark checker tiles are hatched in full sun. On the right, with the reflection weight at 0.5, they are clean." loading="lazy">
       <figcaption>Dark tiles hatched in full sun, and clean with the reflection weight at 0.5.</figcaption>
     </figure>
     <h3 class="why">Why it's built this way</h3>
@@ -197,7 +197,7 @@ Diffuse = Albedo × Hue × Shade × LightRef</pre>
       <p>The first pass exposed a problem the realistic image hid. Lumen's bounce light is slightly noisy, and banding turns every flicker across a threshold into a hard edge, so contact shadows grew hairy fringes. Halving the bounce light and raising Lumen's quality calmed it. The darkest band is then lifted to an ambient level instead of being clipped, and shadows gain saturation rather than turning grey, a painter's trick that all of my references lean on.</p>
     </div>
     <figure>
-      <img src="images/stylized-toon/04-first-pass.jpg" width="1600" height="900" alt="Two early versions. On the left, the first toon pass with grainy fringes at the base of the objects. On the right, the calmer version with saturated red and green shadows." loading="lazy">
+      <img src="images/stylized-toon/04-first-pass.webp" width="1600" height="900" alt="Two early versions. On the left, the first toon pass with grainy fringes at the base of the objects. On the right, the calmer version with saturated red and green shadows." loading="lazy">
       <figcaption>The first toon pass, and the calmer version with saturated shadows.</figcaption>
     </figure>
     <h3 class="why">Why it's built this way</h3>
@@ -235,7 +235,7 @@ Output           = Diffuse + Reflection</pre>
       <p>My first version banded reflections with the same light as the diffuse part, ambient lift included. Lifting the dark parts of a reflection toward grey killed its contrast and made chrome look milky. Reflections now get their own banded light without the lift.</p>
     </div>
     <figure>
-      <img src="images/stylized-toon/05-metals.jpg" width="1600" height="900" alt="Two close-ups of the chrome sphere. On the left its reflection is pale and washed out. On the right it has strong darks and clean graphic shapes." loading="lazy">
+      <img src="images/stylized-toon/05-metals.webp" width="1600" height="900" alt="Two close-ups of the chrome sphere. On the left its reflection is pale and washed out. On the right it has strong darks and clean graphic shapes." loading="lazy">
       <figcaption>Reflections banded with the ambient lift, and without it.</figcaption>
     </figure>
     <div class="prose">
@@ -277,7 +277,7 @@ hatch     = max over the three projections</pre>
       <p>Line density stays constant on screen. Spacing works in powers of two: when the camera pulls back, every other line fades out, and the lines that stay are the same ones, so nothing slides. The first version was faint and grey for two reasons. On curved surfaces it averaged two projections, drawing both at half strength, and on the floor it treated every surface as if it faced the camera, so the squashed lines on a shallow floor faded to grey to avoid shimmer. Each set of lines now measures how squashed it really is on screen and picks its own spacing, and projections combine by taking the strongest.</p>
     </div>
     <figure>
-      <img src="images/stylized-toon/06-hatching.jpg" width="1600" height="900" alt="Three versions of the hatching pass. First, faint grey lines in one direction. Second, solid lines with even spacing. Third, dense cross hatching in the deepest shadows." loading="lazy">
+      <img src="images/stylized-toon/06-hatching.webp" width="1600" height="900" alt="Three versions of the hatching pass. First, faint grey lines in one direction. Second, solid lines with even spacing. Third, dense cross hatching in the deepest shadows." loading="lazy">
       <figcaption>The first version, the foreshortening fix, and three crossing tiers in deep shadow.</figcaption>
     </figure>
     <h3 class="why">Why it's built this way</h3>
@@ -319,7 +319,7 @@ ink    = edge × saturate(W)          <span class="c">lines under a pixel fade i
       <p>Width is set in pixels at 1080p and scaled to the real resolution. It thins between a near and a far distance on a log scale, so going from 3 to 6 metres changes the width as much as going from 30 to 60, and it's clamped at both ends. Crease lines come from the same search: where surface normals turn sharper than a set angle, a thinner line is drawn centred on the edge, which also closes the gap where objects meet the floor.</p>
     </div>
     <figure>
-      <img src="images/stylized-toon/08-outlines.jpg" width="1600" height="900" alt="The lines pass on the cube and cylinder. On the left, silhouettes only, with no line down the cube's front corner. On the right, crease lines are added on every sharp edge and at the base." loading="lazy">
+      <img src="images/stylized-toon/08-outlines.webp" width="1600" height="900" alt="The lines pass on the cube and cylinder. On the left, silhouettes only, with no line down the cube's front corner. On the right, crease lines are added on every sharp edge and at the base." loading="lazy">
       <figcaption>Silhouettes only, and with crease lines.</figcaption>
     </figure>
     <h3 class="why">Why it's built this way</h3>
@@ -368,19 +368,19 @@ ink    = edge × saturate(W)          <span class="c">lines under a pixel fade i
     <h2>Presets</h2>
     <div class="figure-grid">
       <figure>
-        <img src="images/stylized-toon/09-default.jpg" width="800" height="450" alt="The Default preset: bands, cross hatching and black ink lines." loading="lazy">
+        <img src="images/stylized-toon/09-default.webp" width="800" height="450" alt="The Default preset: bands, cross hatching and black ink lines." loading="lazy">
         <figcaption>Default · bands, cross hatching, ink lines</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/09-cel.jpg" width="800" height="450" alt="The Cel preset: two bands, a rim light and no hatching." loading="lazy">
+        <img src="images/stylized-toon/09-cel.webp" width="800" height="450" alt="The Cel preset: two bands, a rim light and no hatching." loading="lazy">
         <figcaption>Cel · two bands, rim light, no hatching</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/09-painterly.jpg" width="800" height="450" alt="The Painterly preset: soft bands and coloured lines." loading="lazy">
+        <img src="images/stylized-toon/09-painterly.webp" width="800" height="450" alt="The Painterly preset: soft bands and coloured lines." loading="lazy">
         <figcaption>Painterly · soft bands, coloured lines</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/09-sketch.jpg" width="800" height="450" alt="The Sketch preset: pencil hatching and a grey palette." loading="lazy">
+        <img src="images/stylized-toon/09-sketch.webp" width="800" height="450" alt="The Sketch preset: pencil hatching and a grey palette." loading="lazy">
         <figcaption>Sketch · pencil hatching, grey palette</figcaption>
       </figure>
     </div>
@@ -394,24 +394,24 @@ ink    = edge × saturate(W)          <span class="c">lines under a pixel fade i
       </div>
     <div class="figure-grid tight">
       <figure>
-        <img src="images/stylized-toon/10-calibration.jpg" width="800" height="450" alt="The light calibration view: anything above full light is marked in red." loading="lazy">
+        <img src="images/stylized-toon/10-calibration.webp" width="800" height="450" alt="The light calibration view: anything above full light is marked in red." loading="lazy">
         <figcaption>Light calibration · red is above full light</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/10-reflectance.jpg" width="800" height="450" alt="The reflectance view: Fresnel from roughness and specular colour, in greys." loading="lazy">
+        <img src="images/stylized-toon/10-reflectance.webp" width="800" height="450" alt="The reflectance view: Fresnel from roughness and specular colour, in greys." loading="lazy">
         <figcaption>Reflectance · Fresnel from roughness and F0</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/10-sun-direction.jpg" width="800" height="450" alt="The sun direction as simple shading on white objects." loading="lazy">
+        <img src="images/stylized-toon/10-sun-direction.webp" width="800" height="450" alt="The sun direction as simple shading on white objects." loading="lazy">
         <figcaption>Sun direction · read live from the Sky Atmosphere</figcaption>
       </figure>
       <figure>
-        <img src="images/stylized-toon/10-highlight.jpg" width="800" height="450" alt="The stylised highlight on its own: small hard-edged white shapes on black." loading="lazy">
+        <img src="images/stylized-toon/10-highlight.webp" width="800" height="450" alt="The stylised highlight on its own: small hard-edged white shapes on black." loading="lazy">
         <figcaption>Stylized highlight · hard edged, sized by roughness</figcaption>
       </figure>
     </div>
       </div>
-      <figure class="panel-shot wide"> <img src="images/stylized-toon/11-parameters.png" width="743" height="1231" alt="The material instance's parameter panel, grouped into Debug, Light Extraction, Bands, Shadows, Reflections, Specular, Hatching and Outlines." loading="lazy"> </figure>
+      <figure class="panel-shot wide"> <img src="images/stylized-toon/11-parameters.webp" width="743" height="1231" alt="The material instance's parameter panel, grouped into Debug, Light Extraction, Bands, Shadows, Reflections, Specular, Hatching and Outlines." loading="lazy"> </figure>
     </div>
 
     <h2>Performance</h2>
